@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Administración · Santo Frito</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#172743;font:16px/1.5 system-ui,sans-serif}header{padding:22px 20px;background:#172743;color:white}header div{max-width:690px;margin:auto}header strong{font-size:25px}header p{margin:0;color:#e5eaf3;font-size:13px}main{max-width:690px;margin:18px auto;padding:0 14px 30px}.panel{background:white;border:1px solid #dbe1eb;border-radius:16px;padding:20px;margin:12px 0;box-shadow:0 4px 16px #1727430a}h1{font-size:22px;margin:0 0 8px}p{margin:8px 0;font-size:14px;color:#536177}button,input{font:inherit}button{cursor:pointer;color:#172743;background:#edf1f7;border:1px solid #dbe1eb;border-radius:9px;padding:10px 12px;font-weight:650}button:disabled{opacity:.45;cursor:default}button.primary{background:#172743;color:white;border-color:#172743}label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;min-width:0}form button{width:100%;margin-top:12px}#login-status,#status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;min-height:20px}.toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:13px 0}.week{text-align:center;color:#536177;font-size:12px}.day{height:47px;padding:0;border-radius:8px;background:#e8f1e9;border-color:#cfded0;color:#28563b}.day.blocked{background:#a83e43;color:white;border-color:#a83e43}.day.past{background:#f3f4f6;color:#9096a2;border-color:#e6e8ed}.day.dirty{outline:2px dashed #d38b22;outline-offset:-3px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#536177}.legend b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1}.save{width:100%;margin-top:10px}.date-list{display:flex;gap:5px;flex-wrap:wrap;max-height:220px;overflow:auto}.date-list span{background:#fbe9e9;color:#90333c;font-size:12px;border-radius:6px;padding:5px 8px}.small{font-size:12px}a{color:#172743}[hidden]{display:none!important}@media(max-width:390px){.panel{padding:14px}.day{height:40px}.calendar{gap:3px}}
+</style></head><body><header><div><strong>Santo Frito</strong><p>Administración privada del calendario</p></div></header><main><section class="panel" id="login"><h1>Acceso de administración</h1><p>Ingresa tu clave privada. No se almacena en el navegador.</p><form id="login-form"><label for="password">Clave de acceso</label><input id="password" type="password" autocomplete="current-password" required maxlength="160"><button class="primary" id="login-button">Ingresar</button></form><p id="login-status" role="status"></p></section><section class="panel" id="panel" hidden><div class="toolbar"><h1>Disponibilidad de eventos</h1><button id="logout">Cerrar sesión</button></div><p>Selecciona un día para bloquearlo o desbloquearlo. Guarda los cambios para actualizar la página de clientes.</p><div class="toolbar"><button id="prev" aria-label="Mes anterior">‹</button><strong id="month"></strong><button id="next" aria-label="Mes siguiente">›</button></div><div class="calendar" id="days"></div><div class="legend"><span><b style="background:#e8f1e9"></b>Sin bloqueo</span><span><b style="background:#a83e43"></b>Bloqueado</span><span><b style="background:#d38b22"></b>Cambio pendiente</span></div><p id="count"></p><button class="primary save" id="save" disabled>Guardar cambios</button><div class="actions"><button id="reload">Recargar calendario</button><button id="reset" disabled>Deshacer cambios</button></div><p id="status" role="status" aria-live="polite"></p><h2 style="font-size:16px;margin-top:22px">Próximas fechas bloqueadas</h2><div id="list" class="date-list"></div><p class="small">Solo se bloquean días completos; una fecha sin bloqueo sigue sujeta a confirmación. No se almacenan datos personales de clientes en este calendario.</p></section><p><a href="/">Ir al cotizador público</a></p></main><script>
+const $=id=>document.getElementById(id);
+const fmt=new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',month:'long',year:'numeric'});
+const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const today=parts.year+'-'+parts.month+'-'+parts.day;
+const firstMonth=Number(parts.year)*12+Number(parts.month)-1;
+let month=firstMonth,secret='',revision=null,saved=new Set(),draft=new Set(),busy=false,session=0;
+function changed(){return saved.size!==draft.size||[...draft].some(d=>!saved.has(d))}
+function formatDate(y,m,d){return String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+async function api(action,extra={}){
+ const r=await fetch('/.netlify/functions/availability',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+secret},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(15000)});
+ let data;try{data=await r.json()}catch{throw Error('No se pudo conectar con el calendario.')}
+ if(!r.ok){const err=Error(data.error||'Error del servidor.');err.status=r.status;throw err}
+ if(!Array.isArray(data.blockedDates)||!data.blockedDates.every(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d))||!(data.revision===null||typeof data.revision==='string'))throw Error('Respuesta inválida del calendario.');
+ return data;
+}
+function adopt(data){revision=data.revision;saved=new Set(data.blockedDates);draft=new Set(saved)}
+function paint(){
+ const y=Math.floor(month/12),m=month%12+1,first=new Date(Date.UTC(y,m-1,1)),off=(first.getUTCDay()+6)%7,len=new Date(Date.UTC(y,m,0)).getUTCDate();
+ $('month').textContent=fmt.format(first);$('prev').disabled=busy||month<=firstMonth;$('next').disabled=busy||month>=firstMonth+120;
+ const root=$('days');root.replaceChildren();
+ for(const name of ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']){const x=document.createElement('span');x.className='week';x.textContent=name;root.append(x)}
+ for(let i=0;i<off;i++)root.append(document.createElement('span'));
+ for(let d=1;d<=len;d++){
+  const date=formatDate(y,m,d),b=document.createElement('button'),past=date<today,blocked=draft.has(date);
+  b.type='button';b.className='day'+(blocked?' blocked':'')+(past?' past':'')+(blocked!==saved.has(date)?' dirty':'');b.textContent=d;b.disabled=busy||past;b.setAttribute('aria-pressed',String(blocked));b.setAttribute('aria-label',date+(blocked?', bloqueado':', sin bloqueo'));
+  b.addEventListener('click',()=>{if(busy)return;draft.has(date)?draft.delete(date):draft.add(date);$('status').textContent='Cambios pendientes de guardar.';paint();root.querySelector('[data-date="'+date+'"]')?.focus()});b.dataset.date=date;root.append(b)
+ }
+ $('save').disabled=busy||!changed();$('reset').disabled=busy||!changed();$('reload').disabled=busy;
+ const upcoming=[...draft].filter(d=>d>=today).sort();$('count').textContent=upcoming.length+' fechas próximas bloqueadas'+(changed()?' · cambios sin guardar':'');
+ $('list').replaceChildren();if(!upcoming.length){$('list').textContent='No hay fechas próximas bloqueadas.'}else for(const d of upcoming){const x=document.createElement('span');x.textContent=d.split('-').reverse().join('/');$('list').append(x)}
+}
+$('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;busy=true;$('login-button').disabled=true;$('login-status').textContent='Validando acceso…';secret=$('password').value.trim();const id=++session;
+ try{const data=await api('login');if(id!==session)return;adopt(data);$('password').value='';$('login').hidden=true;$('panel').hidden=false;$('status').textContent='Calendario actualizado.'}
+ catch(err){secret='';$('login-status').textContent=err.message}
+ finally{busy=false;$('login-button').disabled=false;paint()}
+});
+$('prev').onclick=()=>{if(!busy&&month>firstMonth){month--;paint()}};
+$('next').onclick=()=>{if(!busy&&month<firstMonth+120){month++;paint()}};
+$('reset').onclick=()=>{draft=new Set(saved);$('status').textContent='Cambios descartados.';paint()};
+async function perform(action){
+ if(busy||!secret)return;busy=true;paint();const id=session;$('status').textContent=action==='save'?'Guardando calendario…':'Cargando calendario…';
+ try{const data=await api(action,action==='save'?{revision,blockedDates:[...draft].sort()}:{});if(id!==session)return;adopt(data);$('status').textContent=action==='save'?'¡Cambios guardados! El calendario público ya puede consultar las fechas actualizadas.':'Calendario actualizado.'}
+ catch(err){if(id===session)$('status').textContent=err.message+(err.status===409?' Usa Recargar calendario y vuelve a seleccionar tus fechas.':'')}
+ finally{busy=false;paint()}
+}
+$('save').onclick=()=>perform('save');
+$('reload').onclick=()=>{if(!changed()||confirm('¿Descartar cambios no guardados y recargar?'))perform('login')};
+$('logout').onclick=()=>{if(busy)return;if(changed()&&!confirm('¿Salir sin guardar los cambios?'))return;session++;secret='';revision=null;saved.clear();draft.clear();$('panel').hidden=true;$('login').hidden=false;$('login-status').textContent='Sesión cerrada.';$('password').focus()};
+window.addEventListener('beforeunload',e=>{if(secret&&changed()){e.preventDefault();e.returnValue=''}});
+</script></body></html>
