@@ -358,9 +358,11 @@ function copyForWhatsApp(){
 $('send').addEventListener('click',async e=>{
  e.preventDefault();
  if(!getQuote().ready)return;
+ const before=getQuote(),beforeSignature=JSON.stringify([before.total,before.duration,before.premium,before.discount,before.shippingPrice]);
  $('message').textContent='Verificando disponibilidad…';
  await refreshAvailability();
  if(!getQuote().ready){$('message').textContent=availabilityReady?'La fecha seleccionada ya no está disponible. Elige otra fecha.':'No pudimos verificar el calendario. Inténtalo nuevamente.';return}
+ const after=getQuote();if(beforeSignature!==JSON.stringify([after.total,after.duration,after.premium,after.discount,after.shippingPrice])){$('message').textContent='Los valores o la duración se actualizaron. Revisa el resumen y vuelve a enviar.';return}
  copyForWhatsApp();window.location.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(quoteText());
 });
 
