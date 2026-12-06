@@ -1,3 +1,4 @@
+import { readWorkbook, reservedDates } from '../lib/management.mjs';
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
@@ -21,13 +22,13 @@ export default async function handler(req){
  try{
   if(req.method==='POST'&&!authorized(req))return response({error:'Clave incorrecta o acceso no configurado.'},401);
   // A separate store is used on preview and branch URLs. Production is never edited from previews.
-  const name=process.env.CONTEXT==='production'||new URL(req.url).hostname==='santofritowebsite.netlify.app'?'santo-frito-calendar':'santo-frito-calendar-preview';
+  const name=new URL(req.url).hostname==='santofritowebsite.netlify.app'?'santo-frito-calendar':'santo-frito-calendar-preview';
   const store=getStore({name,consistency:'strong'});
   const entry=await store.getWithMetadata(KEY,{type:'json',consistency:'strong'});
   const dates=entry?entry.data.blockedDates:initialDates;
   if(!validDates(dates))return response({error:'El calendario necesita revisión.'},503);
   const snapshot={blockedDates:[...new Set(dates)].sort(),revision:entry?.etag??null};
-  if(req.method==='GET')return response({blockedDates:snapshot.blockedDates});
+  if(req.method==='GET'){const {workbook}=await readWorkbook(req);return response({blockedDates:[...new Set([...snapshot.blockedDates,...reservedDates(workbook)])].sort(),commercial:workbook.commercial});}
   const bodyText=await req.text();if(bodyText.length>70000)return response({error:'Solicitud demasiado grande.'},413);
   let body;try{body=JSON.parse(bodyText)}catch{return response({error:'Solicitud inválida.'},400)}
   if(body?.action==='login')return response(snapshot);
