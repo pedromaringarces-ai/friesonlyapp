@@ -13,6 +13,21 @@ export default async function handler(req,context){
    const quotes=await listQuotes(store),mail=Object.fromEntries(await Promise.all(workbook.reservations.filter(r=>r.verified).map(async r=>[r.id,await mailStatus(store,r)])));
    return reply({workbook,revision,quotes,mail,mailConfigured:mailConfigured()});
   }
+  if(body?.action==='proofGet'||body?.action==='proofUpload'){
+   const movement=workbook.movements.find(m=>m.id===body.id);
+   if(!movement||!/^[A-Za-z0-9-]{1,64}$/.test(movement.id))return reply({error:'Movimiento no encontrado.'},404);
+   const key='movement-proof-'+movement.id;
+   if(body.action==='proofGet'){const proof=await store.get(key,{type:'json'});return reply({proof:proof||null});}
+   const {name,mime,data}=body;
+   if(typeof name!=='string'||name.length<1||name.length>150||!['image/jpeg','image/png','application/pdf'].includes(mime)||typeof data!=='string'||data.length>1400000||!(/^[A-Za-z0-9+/]+={0,2}$/.test(data)))return reply({error:'Usa JPG, PNG o PDF de hasta 1 MB.'},400);
+   const bytes=Buffer.from(data,'base64');
+   const ok=bytes.length>4&&bytes.length<=1048576&&(mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216||mime==='image/png'&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||mime==='application/pdf'&&bytes.subarray(0,5).toString()==='%PDF-');
+   if(!ok)return reply({error:'Archivo inválido o supera 1 MB.'},400);
+   // Independent authenticated storage; no data or public links in the commercial workbook.
+   const result=await store.setJSON(key,{name,mime,data,at:new Date().toISOString()},{onlyIfNew:true});
+   if(!result.modified)return reply({error:'Este movimiento ya tiene un comprobante. Descárgalo antes de cualquier corrección.'},409);
+   return reply({proof:{name,mime},saved:true});
+  }
   if(body?.action==='receipt'){const r=workbook.reservations.find(r=>r.id===body.id&&r.verified);if(!r)return reply({error:'Pedido no confirmado.'},404);return reply({png:receiptPng(r).toString('base64')});}
   if(body?.action==='confirmQuote'){
    if(body.revision!==revision)return reply({error:'Recarga los cambios antes de confirmar.'},409);
