@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist/admin && cp index.html availability.js dist/ && cp admin/index.html dist/admin/index.html"
+  command = "mkdir -p dist/admin && cp index.html availability.js dist/ && cp admin/index.html admin/inventory.webp dist/admin/"
   publish = "dist"
   functions = "netlify/functions"
 [build.environment]
@@ -10,3 +10,4 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
+
