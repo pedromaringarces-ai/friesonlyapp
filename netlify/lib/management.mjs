@@ -2,7 +2,9 @@
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 const LEGACY_DEFAULTS={"version":1,"commercial":{"menuPrices":{"fries":{"base":95000,"first":1500,"second":850},"nuggets":{"base":115000,"first":2000,"second":1350},"rings":{"base":97500,"first":1540,"second":875},"both":{"base":120000,"first":2100,"second":1450}},"production":{"fryers":3,"friesPerHour":20,"nuggetsPerHour":45,"ringsPerHour":40,"bufferPercent":15},"weekdayDiscount":0.1,"premiumPrices":{"BBQ":1000,"Salsa tártara":1500,"Salsa Big Mac":2000},"premiumThreshold":100,"shipping":{"preferred":5000,"standard":7500}},"inventory":[{"id":"gas","name":"Gas","unit":"kg","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"oil","name":"Aceite","unit":"L","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"fries","name":"Papas fritas","unit":"kg","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"nuggets","name":"Nuggets","unit":"kg","basis":"nuggets","rate":null,"stock":null,"min":null,"cost":null},{"id":"rings","name":"Aros de cebolla","unit":"kg","basis":"rings","rate":0.06,"stock":null,"min":null,"cost":null},{"id":"cones","name":"Conos","unit":"un.","basis":"cones","rate":1,"stock":null,"min":null,"cost":null},{"id":"paper","name":"Papel antigrasa","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"ketchup","name":"Ketchup","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mayo","name":"Mayonesa","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mustard","name":"Mostaza","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"saucecontainers","name":"Envases salsas","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"napkins","name":"Servilletas","unit":"un.","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"stickers","name":"Stickers","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"shirts","name":"Poleras","unit":"un.","basis":"event","rate":0,"stock":null,"min":null,"cost":null},{"id":"gloves","name":"Guantes","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"kraft","name":"Envases kraft","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null}],"reservations":[]};
-export const DEFAULTS={...structuredClone(LEGACY_DEFAULTS),version:2,inventory:LEGACY_DEFAULTS.inventory.map(i=>({...i,unit:i.id==='gas'?'L':i.unit})),legacyGas:null,preparation:[],performance:[],movements:[]};
+const V2_DEFAULTS={...structuredClone(LEGACY_DEFAULTS),version:2,inventory:LEGACY_DEFAULTS.inventory.map(i=>({...i,unit:i.id==='gas'?'L':i.unit})),legacyGas:null,preparation:[],performance:[],movements:[]};
+export const DEFAULTS={...structuredClone(V2_DEFAULTS),version:3,stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[]};
+export const emailOK=v=>typeof v==='string'&&v.length<=254&&/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(v);
 export const KEY='management-workbook-v1';
 export function authorized(req){
  const hash=process.env.SANTO_FRITO_ADMIN_SHA256||'',h=req.headers.get('authorization')||'';
@@ -29,7 +31,7 @@ function validLegacy(w){
   return true;
  });
 }
-export function migrateWorkbook(w){
+function migrateV2(w){
  if(w?.version===2)return w;
  if(!validLegacy(w))throw Error('Invalid legacy workbook');
  const next=structuredClone(w),gas=next.inventory.find(i=>i.id==='gas');
@@ -38,7 +40,7 @@ export function migrateWorkbook(w){
  for(const k of Object.keys(historical))gas[k]=null;
  gas.unit='L';next.version=2;next.preparation=[];next.performance=[];next.movements=[];return next;
 }
-export function validWorkbook(w){
+function validV2(w){
  if(!exact(w,['version','commercial','inventory','reservations','legacyGas','preparation','performance','movements'])||w.version!==2||!Array.isArray(w.inventory)||!Array.isArray(w.reservations)||!Array.isArray(w.preparation)||!Array.isArray(w.performance)||!Array.isArray(w.movements))return false;
  if(!w.inventory.every(i=>i&&typeof i==='object')||!w.reservations.every(r=>r&&typeof r==='object'))return false;
  if(w.inventory.find(i=>i.id==='gas')?.unit!=='L')return false;
@@ -53,6 +55,36 @@ export function validWorkbook(w){
  const ids=new Set();
  return w.movements.every(m=>{if(!exact(m,['id','eventId','date','type','category','concept','amount','state','employee'])||!str(m.id,64)||!m.id||ids.has(m.id)||!(m.eventId===null||events.has(m.eventId))||!dateOK(m.date)||!['income','expense'].includes(m.type)||!str(m.category,100)||!m.category.trim()||!str(m.concept,300)||!num(m.amount,1,100000000,true)||!['paid','pending'].includes(m.state)||!str(m.employee,150))return false;ids.add(m.id);return true});
 }
+export function migrateWorkbook(w){
+ if(w?.version===3)return w;
+ const v=migrateV2(w);
+ return {...v,version:3,reservations:v.reservations.map(r=>({...r,email:'',quoteId:null,receivedAt:null,marketing:false,verified:false})),stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[]};
+}
+export function validWorkbook(w){
+ if(!exact(w,Object.keys(DEFAULTS))||w.version!==3||!Array.isArray(w.reservations))return false;
+ const extras=['stockHistory','lots','suppliers','tasks','employees','assignments','rejectedQuotes'];
+ if(!extras.every(k=>Array.isArray(w[k])&&w[k].length<=20000))return false;
+ const legacy=Object.fromEntries(Object.keys(V2_DEFAULTS).map(k=>[k,w[k]]));legacy.version=2;
+ if(!w.reservations.every(r=>r&&exact(r,['id','name','phone','date','start','commune','address','notes','guests','mode','base','premium','total','paid','labor','transport','extra','actualCost','status','duration','discount','email','quoteId','receivedAt','marketing','verified'])&&(r.email===''||emailOK(r.email))&&(r.quoteId===null||uuidOK(r.quoteId))&&(r.receivedAt===null||str(r.receivedAt,40)&&Number.isFinite(Date.parse(r.receivedAt)))&&typeof r.marketing==='boolean'&&typeof r.verified==='boolean'&&(!r.verified||r.paid>=Math.ceil(r.total/2))))return false;
+ const quoteIds=w.reservations.filter(r=>r.quoteId).map(r=>r.quoteId);if(new Set(quoteIds).size!==quoteIds.length)return false;
+ legacy.reservations=w.reservations.map(({email,quoteId,receivedAt,marketing,verified,...r})=>({...r,phone:!r.phone&&emailOK(email)?'00000000':r.phone}));
+ if(!validV2(legacy))return false;
+ const items=new Set(w.inventory.map(i=>i.id)),events=new Set(w.reservations.map(r=>r.id));
+ const unique=(arr,fn)=>{const seen=new Set();return arr.every(x=>{if(!x||!str(x.id,64)||!x.id||seen.has(x.id)||!fn(x))return false;seen.add(x.id);return true})};
+ return unique(w.stockHistory,x=>exact(x,['id','itemId','at','previous','next','reason'])&&items.has(x.itemId)&&str(x.at,40)&&Number.isFinite(Date.parse(x.at))&&nullable(x.previous,0,100000000)&&nullable(x.next,0,100000000)&&str(x.reason,300))&&
+ unique(w.suppliers,x=>exact(x,['id','name','contact','notes'])&&str(x.name,150)&&!!x.name.trim()&&str(x.contact,200)&&str(x.notes,1000))&&
+ unique(w.lots,x=>exact(x,['id','itemId','quantity','expiry','supplierId','notes'])&&items.has(x.itemId)&&num(x.quantity,0,100000000)&&dateOK(x.expiry)&&(x.supplierId===''||w.suppliers.some(s=>s.id===x.supplierId))&&str(x.notes,300))&&
+ unique(w.tasks,x=>exact(x,['id','eventId','label','done'])&&events.has(x.eventId)&&str(x.label,150)&&!!x.label.trim()&&typeof x.done==='boolean')&&
+ unique(w.employees,x=>exact(x,['id','name','contact','role'])&&str(x.name,150)&&!!x.name.trim()&&str(x.contact,200)&&str(x.role,100))&&
+ unique(w.assignments,x=>exact(x,['id','eventId','employeeId','arrival','role','hours','pay','state','date'])&&events.has(x.eventId)&&w.employees.some(e=>e.id===x.employeeId)&&str(x.arrival,5)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x.arrival)&&str(x.role,100)&&num(x.hours,0,100)&&num(x.pay,0,100000000,true)&&['pending','paid'].includes(x.state)&&dateOK(x.date))&&
+ w.rejectedQuotes.every(uuidOK)&&new Set(w.rejectedQuotes).size===w.rejectedQuotes.length&&!w.rejectedQuotes.some(id=>quoteIds.includes(id));
+}
+export const uuidOK=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+export function localDay(date=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
+export function addDays(d,n){const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+export function productNeeds(r){return {guests:r.guests,cones:r.mode==='fries'?Math.ceil(r.guests*1.5):r.guests,nuggets:['nuggets','both'].includes(r.mode)?r.guests:0,rings:['rings','both'].includes(r.mode)?r.guests:0,event:1}}
+export function needed(i,r){const p=productNeeds(r);return (['Ketchup','Mayonesa','Mostaza'].includes(i.name)&&!r.base.includes(i.name))||p[i.basis]===0?0:i.rate===null?null:i.rate*p[i.basis]}
+export const taskLabels=['Confirmar dirección y acceso','Revisar compra de insumos','Revisar equipos y gas','Coordinar personal','Preparar y cargar materiales','Confirmar traslado y horario'];
 export async function readWorkbook(req){
  const store=storeFor(req),entry=await store.getWithMetadata(KEY,{type:'json',consistency:'strong'});
  const workbook=entry?migrateWorkbook(entry.data):structuredClone(DEFAULTS);
