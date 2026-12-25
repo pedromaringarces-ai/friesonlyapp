@@ -1,5 +1,7 @@
 import { authorized,reply,readWorkbook,validWorkbook,KEY,uuidOK } from '../lib/management.mjs';
 import { listQuotes,importQuote } from '../lib/quotes.mjs';
+import {listFeedback} from '../lib/quote-feedback.mjs';
+import {archiveReferenceExpenses} from '../lib/reference-archive.mjs';
 import {mailConfigured,mailStatus,processMail} from '../lib/mail.mjs';
 import {receiptPng} from '../lib/receipt.mjs';
 export default async function handler(req,context){
@@ -8,10 +10,11 @@ export default async function handler(req,context){
  try{
   const raw=await req.text();if(raw.length>3000000)return reply({error:'El documento supera el tamaño permitido.'},413);
   let body;try{body=JSON.parse(raw)}catch{return reply({error:'Solicitud inválida.'},400)}
-  const {store,workbook,revision}=await readWorkbook(req);
+  let {store,workbook,revision}=await readWorkbook(req);
   if(body?.action==='load'){
-   const quotes=await listQuotes(store),mail=Object.fromEntries(await Promise.all(workbook.reservations.filter(r=>r.verified).map(async r=>[r.id,await mailStatus(store,r)])));
-   return reply({workbook,revision,quotes,mail,mailConfigured:mailConfigured()});
+   let archiveStatus='';if(new URL(req.url).hostname==='santofritowebsite.netlify.app'){const archived=await archiveReferenceExpenses(store,workbook,revision);workbook=archived.workbook;revision=archived.revision;archiveStatus=archived.archiveStatus;}
+   const feedback=await listFeedback(store);const quotes=await listQuotes(store),mail=Object.fromEntries(await Promise.all(workbook.reservations.filter(r=>r.verified).map(async r=>[r.id,await mailStatus(store,r)])));
+   return reply({workbook,revision,quotes,feedback,archiveStatus,mail,mailConfigured:mailConfigured()});
   }
   if(body?.action==='proofGet'||body?.action==='proofUpload'){
    const movement=workbook.movements.find(m=>m.id===body.id);
@@ -33,7 +36,7 @@ export default async function handler(req,context){
    if(body.revision!==revision)return reply({error:'Recarga los cambios antes de confirmar.'},409);
    if(!uuidOK(body.id))return reply({error:'Referencia inválida.'},400);
    const q=await store.get('quote-'+body.id,{type:'json'}),cal=await store.get('calendar-v1',{type:'json'});
-   let r;try{r=importQuote(workbook,q,body.total,body.paid,cal?.blockedDates||[])}catch(e){return reply({error:e.message},409)}
+   let r;try{r=importQuote(workbook,q,body.total,body.paid,cal?.blockedDates||[],{name:body.name,start:body.start})}catch(e){return reply({error:e.message},409)}
    if(!validWorkbook(workbook))return reply({error:'El pedido no se pudo validar.'},400);
    const result=await store.setJSON(KEY,workbook,revision===null?{onlyIfNew:true}:{onlyIfMatch:revision});
    if(!result.modified)return reply({error:'Otra sesión guardó cambios. Recarga.'},409);

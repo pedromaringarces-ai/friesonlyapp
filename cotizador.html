@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santo Frito · Cotización express</title><style>
+:root{--blue:#24170f;--bright:#7c4d20;--ink:#24170f;--muted:#665448;--line:#e2d0b5;--pale:#f5e8d2;--bg:#ffffff}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}header{background:white;border-bottom:1px solid var(--line)}nav{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:22px;font-weight:850;letter-spacing:-1px}nav img{width:42px;border-radius:50%;display:block}nav span{color:var(--blue)}.nav-note{font-size:13px;color:var(--muted);font-weight:600}.hero{background:linear-gradient(115deg,#21150f,#7c4d20);color:white}.hero-inner{max-width:1120px;margin:auto;padding:40px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.hero h1{font-size:clamp(35px,5vw,61px);line-height:1.02;letter-spacing:-2px;margin:10px 0 14px;max-width:660px}.hero p{margin:0;max-width:550px;color:#f5e8d2;font-size:17px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800}.hero img{width:190px;border-radius:50%;box-shadow:0 10px 32px #21150f33;flex:none}.wrap{max-width:1120px;margin:auto;padding:24px 24px 50px}.notice{font-size:13px;background:#fff8e8;border:1px solid #eed7a0;color:#70500f;padding:10px 14px;border-radius:10px;margin-bottom:18px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start}.form{display:grid;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #24170f06}.step-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:17px}.num{display:grid;place-items:center;background:var(--pale);color:var(--blue);font-weight:850;border-radius:12px;width:37px;height:37px;flex:none}.step-head h2{font-size:20px;letter-spacing:-.5px;line-height:1.2;margin:0 0 4px}.step-head p{margin:0;font-size:13px;color:var(--muted)}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:74px;border:1.5px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;transition:background .15s,border-color .15s}.choice:has(input:checked){border-color:var(--bright);background:var(--pale)}.choice:has(input:focus-visible){outline:3px solid #ad741e;outline-offset:2px}.choice input{width:19px;height:19px;accent-color:var(--blue);margin:0 0 0 auto;flex:none}.food-icon{font-size:32px;line-height:1;flex:none}.choice strong{font-size:14px;line-height:1.2}.sauce .choice{min-height:55px}.dot{width:19px;height:19px;border:1px solid #0002;border-radius:50%;flex:none}.field{display:grid;gap:6px;margin-top:12px}.field:first-child{margin-top:0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{font:inherit;color:var(--ink);width:100%;min-height:48px;border:1px solid #ceb799;background:#fff;border-radius:10px;padding:10px 12px;min-width:0}.field textarea{resize:vertical;min-height:76px}.field input:focus,.field textarea:focus,.field select:focus,button:focus-visible{outline:3px solid #ad741e;outline-offset:2px}.counter{display:flex;gap:8px;align-items:center}.counter input{text-align:center;font-size:22px;font-weight:800;min-width:0;appearance:textfield}.counter input::-webkit-inner-spin-button{appearance:none}.counter button{width:48px;height:48px;border-radius:11px;border:1px solid var(--line);background:var(--pale);color:var(--blue);font-size:25px;font-weight:700;cursor:pointer;flex:none}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.quick button{border:1px solid var(--line);background:white;color:var(--blue);border-radius:20px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}.quick button.active{border-color:var(--blue);background:var(--pale);font-weight:750}.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hours .choice{justify-content:center;min-height:56px;text-align:center;padding:8px;display:grid;gap:3px}.hours .choice input{margin:auto;width:16px;height:16px}.fine{font-size:12px;color:var(--muted);margin:10px 0 0}.summary{position:sticky;top:16px}.summary h2{margin:0;font-size:23px;letter-spacing:-.6px}.summary>p{font-size:13px;margin:4px 0 17px;color:var(--muted)}.progress{height:7px;background:#eaddc7;border-radius:10px;overflow:hidden;margin:7px 0 17px}.progress div{height:100%;width:0;background:var(--bright);transition:width .2s}.status{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.line{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #f0e6d5;font-size:13px}.line span{color:var(--muted)}.line strong{text-align:right;font-size:13px;overflow-wrap:anywhere}.costs{margin-top:14px}.costs .line{padding:6px 0;border:0}.total{margin-top:14px;background:var(--pale);border-radius:13px;padding:16px}.total small{font-size:12px;color:#624d3e;font-weight:650}.total strong{display:block;font-size:34px;line-height:1.15;letter-spacing:-1px;color:#24170f;margin:4px 0}.total p{font-size:12px;color:#624d3e;margin:5px 0 0}.action{width:100%;border:0;border-radius:11px;background:var(--blue);color:white;font:inherit;font-weight:750;padding:13px 10px;margin-top:10px;cursor:pointer}.action.secondary{background:white;border:1px solid var(--line);color:var(--blue)}.action:disabled{opacity:.5;cursor:not-allowed}.message{font-size:12px;color:var(--muted);margin:9px 0 0;min-height:18px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}.hidden,[hidden]{display:none!important}@media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}.hero img{width:126px}.hero-inner{padding:28px 20px}.wrap{padding:18px 14px 34px}.panel{padding:18px}.nav-note{font-size:11px}nav{padding:10px 14px}}@media(max-width:440px){.hero-inner{gap:12px}.hero img{width:88px}.hero h1{font-size:34px;letter-spacing:-1.4px}.hero p{font-size:14px}.eyebrow{font-size:10px}.choice{gap:7px;padding:9px;min-height:68px}.choice strong{font-size:13px}.food-icon{font-size:25px}.choice input{width:17px;height:17px}.panel{padding:15px}.step-head h2{font-size:19px}.options{gap:8px}.hours{gap:6px}.hours .choice{padding:7px}.line{grid-template-columns:85px 1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero-promo{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #ffffff70;background:#ffffff19;border-radius:12px;padding:10px 15px;margin-top:22px}.hero-promo strong{font-size:19px;line-height:1.2}.hero-promo span{font-size:14px;color:#fff}.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.promises article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.promise-icon{width:36px;height:36px;display:grid;place-items:center;background:var(--pale);color:var(--blue);border-radius:10px;margin-bottom:10px}.promise-icon svg{width:22px;height:22px}.promises h2{font-size:16px;line-height:1.2;margin:0 0 6px}.promises p{font-size:13px;line-height:1.5;margin:0;color:var(--muted)}.payment{border-top:1px solid #e2d0b5;margin-top:12px;padding-top:8px}.payment .line{border:0;padding:5px 0;grid-template-columns:1fr auto}.payment .line span{color:#624d3e}.payment .line strong{font-size:14px;letter-spacing:0;margin:0;line-height:1.5;color:#24170f}.payment .payment-note{font-size:11px;margin-top:6px}@media(max-width:600px){.hero-inner{align-items:flex-start}.hero img{margin-top:12px}.hero-promo{gap:3px 10px;padding:9px 11px;margin-top:16px}.hero-promo strong{font-size:17px}.hero-promo span{font-size:12px}.promises{grid-template-columns:1fr;gap:8px}.promises article{display:grid;grid-template-columns:36px 1fr;gap:3px 12px;padding:13px}.promise-icon{grid-row:span 2;margin:0}.promises h2{margin:0}.promises p{grid-column:2}}
+.choice{touch-action:manipulation;-webkit-tap-highlight-color:#24170f20;min-height:64px}.choice input{appearance:auto;-webkit-appearance:auto;min-width:22px;min-height:22px;cursor:pointer}.choice.is-selected{border-color:var(--bright);background:var(--pale)}.hours .choice input{min-width:22px;min-height:22px}.choice strong,.choice span{pointer-events:none}.requirements-info{display:grid;gap:12px;background:var(--pale);border:1px solid #e2d0b5;border-radius:12px;padding:14px}.requirement-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}.requirement-item svg{width:23px;height:23px;color:var(--blue);margin-top:1px}.requirement-item strong{font-size:14px}.requirement-item p{font-size:13px;line-height:1.55;margin:4px 0 0;color:var(--muted)}.requirement-item+.requirement-item{border-top:1px solid #e2d0b5;padding-top:12px}
+.promises{grid-template-columns:repeat(2,minmax(0,1fr))}.sauce-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.sauce-groups h3{font-size:15px;margin:0 0 3px}.group-note{font-size:12px;color:var(--muted);margin:0 0 10px}.sauce-list{display:grid;gap:8px}.sauce-list .choice{min-height:65px}.sauce-text{display:grid;gap:4px;min-width:0}.sauce-text small{font-size:12px;color:var(--muted);font-weight:600}.sauce-promo{border:1px solid #e2d0b5;background:var(--pale);border-radius:12px;padding:12px 14px;margin-bottom:17px}.sauce-promo strong{font-size:14px;color:var(--blue)}.sauce-promo p{font-size:13px;margin:3px 0 0;color:var(--muted)}.sauce-promo.promo-active{border-color:var(--blue)}.payment h3{font-size:15px;margin:4px 0 3px}.payment .payment-note{margin-bottom:8px}.sauce-list .dot{width:14px;height:14px}@media(max-width:600px){.promises{grid-template-columns:1fr}}@media(max-width:430px){.sauce-groups{grid-template-columns:1fr;gap:17px}.sauce-list{grid-template-columns:1fr}.sauce-list .choice{min-height:54px}}
+.cancel-policy{border-top:1px solid #e2d0b5;margin-top:12px;padding-top:12px}.cancel-policy h4{font-size:14px;color:var(--ink,#24170f);margin:0 0 7px}.cancel-policy p{font-size:12px;line-height:1.55;color:#624d3e;margin:0 0 8px}.cancel-policy p:last-child{margin-bottom:0}.advantages-title{font-size:24px;letter-spacing:-.6px;margin:0 0 12px;line-height:1.25}.promises{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.promises{grid-template-columns:1fr}.advantages-title{font-size:21px}}
+.hero-promos{display:grid;gap:8px;margin-top:20px;max-width:550px}.hero-promos .hero-promo{margin:0;display:flex;align-items:baseline}.whatsapp{display:block;text-align:center;text-decoration:none;background:#117343}.whatsapp[aria-disabled=true]{opacity:.5;cursor:not-allowed}.contact{display:block;text-align:center;margin-top:10px;color:var(--blue);font-size:13px;font-weight:650}.summary{scroll-margin-top:16px}.form>.action{margin-top:0}@media(max-width:600px){.hero-promos{margin-top:14px}.hero-promos .hero-promo{display:grid;gap:3px}}
+.counter button,.quick button,#calculate{touch-action:manipulation;-webkit-tap-highlight-color:#24170f20}.counter button{min-width:48px;min-height:48px}.counter button:active,.quick button:active{background:#ead9bd}.counter input::-webkit-inner-spin-button{appearance:auto}#form-feedback:empty{display:none}#form-feedback{font-size:14px;color:var(--blue);font-weight:650;margin:0}.summary .total .line strong{font-size:14px}.choice:has(input:disabled){cursor:default}
+.time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.time-grid .field{margin-top:0;min-width:0}.commune-note{margin:0}.field select:invalid{color:var(--muted)}.field select option,.field select optgroup{color:var(--ink)}@media(max-width:370px){.time-grid{grid-template-columns:1fr}}
+
+#foods{grid-template-columns:repeat(2,minmax(0,1fr))}
+#foods .choice{min-height:70px;gap:9px;padding:9px}
+#foods .food-thumb{width:56px;height:48px;object-fit:cover;border-radius:8px;flex:0 0 56px;pointer-events:none;background:#f5eee2}
+#foods .choice strong{min-width:0;overflow-wrap:normal}
+.food-image-note{font-size:11px;margin:9px 0 0}
+.draft-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px;flex-wrap:wrap}
+.draft-status{font-size:12px;color:var(--muted);margin:0;flex:1;min-width:140px}
+#clear-draft{border:0;background:transparent;color:var(--blue);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:8px 0}
+
+@media(max-width:560px){#foods{grid-template-columns:1fr;gap:7px}#foods .choice{min-height:60px;padding:6px 10px}#foods .food-thumb{width:52px;height:44px;flex-basis:52px}#foods .choice strong{font-size:14px}}
+@media print{.draft-tools{display:none!important}}
+
+.summary{position:static}.hero{background:#24170f;color:#fff}.hero p{color:#fff1d9}.hero img{border-radius:50%;object-fit:contain;background:#f9f1e6}.hero h1{font-size:clamp(30px,4.5vw,52px)}nav a{letter-spacing:-.5px}.sauce-thumb{width:36px;height:36px;flex:0 0 36px;object-fit:contain;pointer-events:none}.sauce-list .choice{gap:8px}.sauce-list .choice strong{overflow-wrap:normal}@media(max-width:600px){.sauce-thumb{width:32px;height:32px;flex-basis:32px}}
+
+.hero-inner{align-items:flex-start;gap:32px}
+.hero-inner>div{flex:1;min-width:0}
+.hero-mascot{margin:0;flex:0 0 auto;width:clamp(164px,23vw,240px);padding:9px;background:#fff;border-radius:22px;box-shadow:0 10px 26px #0002;overflow:hidden;align-self:flex-start}
+.hero .hero-mascot img{display:block;width:100%;height:auto;margin:0;border-radius:12px;background:white;box-shadow:none;object-fit:contain}
+.premium-choice{border:1.5px solid var(--line);border-radius:12px;padding:9px;display:grid;gap:8px;background:white;min-width:0}
+.premium-choice.is-selected{border-color:var(--bright);background:var(--pale)}
+.premium-main{display:flex;align-items:center;gap:8px;min-width:0}
+.premium-main strong{font-size:13px;line-height:1.25}
+.premium-controls{display:flex;justify-content:flex-end;align-items:center;gap:9px}
+.premium-controls button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--blue);font:700 23px/1 system-ui;cursor:pointer;touch-action:manipulation}
+.premium-controls button[data-step="1"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.premium-controls button:disabled{opacity:.4;cursor:default}
+.premium-quantity{min-width:25px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:start}.hero-inner>div{display:contents}.hero-inner .eyebrow{grid-column:1;grid-row:1;align-self:end;font-size:10px}.hero-inner h1{grid-column:1;grid-row:2;align-self:start;margin:0;letter-spacing:-1px;font-size:clamp(25px,6.2vw,38px)}.hero-mascot{grid-column:2;grid-row:1/span 2;width:104px;padding:4px;border-radius:12px}.hero .hero-mascot img{border-radius:8px}.hero-inner p{grid-column:1/-1;font-size:15px;max-width:none}.hero-promos{grid-column:1/-1;width:100%;max-width:none;margin-top:3px}}
+@media(max-width:340px){.hero-inner{grid-template-columns:minmax(0,1fr) 82px}.hero-mascot{width:82px}}
+
+.mascot-guide{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;background:#fbf5e9;padding:12px 15px}
+.mascot-guide img{flex:0 0 58px;width:58px;height:72px;object-fit:contain;background:#fff;border-radius:9px}
+.guide-copy{min-width:0;flex:1}.guide-copy strong{font-size:14px}.guide-copy p{font-size:13px;line-height:1.45;color:var(--muted);margin:4px 0 7px}
+#guide-next{font:inherit;font-size:12px;font-weight:750;color:var(--blue);border:0;background:none;cursor:pointer;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.availability-calendar{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-nav strong{font-size:15px;text-transform:capitalize;text-align:center}
+.cal-nav button{height:40px;width:40px;flex:none;border:1px solid var(--line);border-radius:9px;background:var(--pale);color:var(--blue);font:700 24px/1 system-ui;cursor:pointer}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-week{font-size:11px;color:var(--muted);text-align:center;font-weight:700;margin-bottom:5px}
+.cal-day{min-width:0;width:100%;aspect-ratio:1.12;min-height:36px;max-height:49px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:650 13px/1 system-ui;cursor:pointer;position:relative;touch-action:manipulation}
+.cal-day.discount-day{background:#eaf4eb;border-color:#c7ddcb;color:#245c36}
+.cal-day.selected-day{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.cal-day:disabled{cursor:default;color:#9ca3af;background:#f2f3f5;border-color:#e5e7eb}
+.cal-day.blocked-day{text-decoration:line-through;color:#8d5757;background:#f7ecec;border-color:#e9cece}
+.cal-day.selected-day.blocked-day{box-shadow:0 0 0 2px #8d5757}
+.cal-legend{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);border-radius:3px}
+.legend-discount{background:#eaf4eb;border-color:#a4c6aa!important}.legend-blocked{background:#f7ecec;border-color:#e9cece!important}.legend-pending{background:white}
+#cal-status{margin:9px 0 0;font-size:12px;line-height:1.4}
+#date-note.date-blocked{color:#9e3131;font-weight:700}
+.benefit-panel{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#fbf5e9;padding:13px}
+.benefit-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;font-size:13px}
+#benefit-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.benefit-track{height:8px;border-radius:99px;background:#e8d9bc;overflow:hidden;margin:10px 0}
+#benefit-bar{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s ease}
+#benefit-message{margin:0 0 8px;font-size:13px;color:var(--ink);font-weight:650}
+.benefit-items{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.benefit-items span:before{content:"";display:inline-block;width:8px;height:8px;border:1px solid #af9676;border-radius:50%;margin-right:7px}
+.benefit-panel.unlocked{background:#f0f6f0;border-color:#c9dfcc}
+.benefit-panel.unlocked #benefit-bar{background:#2f6a42}
+.benefit-panel.unlocked .benefit-items{color:#2f6a42}
+.benefit-panel.unlocked .benefit-items span:before{background:#2f6a42;border-color:#2f6a42}
+#benefit-date{margin:10px 0 0}
+.calendar-action{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none}
+.calendar-action[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
+.calendar-reminder{text-align:center;margin:6px 0 12px}
+@media(max-width:380px){.availability-calendar{padding:8px}.cal-grid{gap:3px}.cal-day{min-height:32px;font-size:12px}.mascot-guide{padding:10px;gap:9px}}
+@media(prefers-reduced-motion:reduce){#benefit-bar{transition:none}}
+
+.notes-field{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.notes-field legend{font-size:13px;font-weight:750;padding:0 5px}
+.notes-option{display:flex;align-items:flex-start;gap:9px;font-size:13px;padding:10px 0;cursor:pointer}
+.notes-option input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
+.notes-option+.notes-option{border-top:1px solid var(--line)}
+.receipt{border:1px solid #d8d4c9;border-radius:15px;overflow:hidden;background:#fffdf8;color:#24170f}
+.receipt-header{background:#f8f2e7;text-align:center;padding:19px 12px 17px;border-bottom:3px solid #24170f}
+.receipt-header img{display:block;width:110px;height:auto;margin:0 auto 9px;border-radius:8px}
+.receipt-kicker{font-size:9px;letter-spacing:1.5px;font-weight:750;color:#665448}
+.receipt-header h3{font:700 23px/1.1 Georgia,serif;margin:6px 0}
+.receipt-header p{font-size:12px;margin:0;color:#665448}
+#receipt-content{padding:0 14px 14px}
+.receipt-section{padding:13px 0;border-bottom:1px solid #e1ded5}
+.receipt-section h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;color:#665448}
+.receipt-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;margin:5px 0}
+.receipt-row span{color:#665448;flex:1}.receipt-row strong{font-weight:700;text-align:right;max-width:65%;overflow-wrap:anywhere;white-space:pre-wrap}
+.receipt-block{margin:8px 0;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.receipt-block b{display:block;font-size:11px;color:#665448;margin-bottom:3px}
+.receipt-total{background:#f5e8d2;margin:13px 0 0;padding:13px;border-radius:10px}
+.receipt-total span,.receipt-deposit span{display:block;font-size:12px;font-weight:650}
+.receipt-total strong{display:block;font-size:29px;line-height:1.2;letter-spacing:-1px}
+.receipt-deposit{background:#24170f;color:#fff;padding:15px 12px;border-radius:10px;margin:13px 0 9px}
+.receipt-deposit strong{display:block;font-size:32px;line-height:1.2;letter-spacing:-1px;margin:3px 0 5px}
+.receipt-deposit p,.receipt-small{font-size:11px;line-height:1.5;margin:5px 0;overflow-wrap:anywhere}
+.receipt-conditions p{font-size:11px;margin:6px 0;line-height:1.5}
+.receipt-pay-option{padding:10px;background:white;border:1px solid #dedbd2;border-radius:9px;margin-top:9px}
+.receipt-pay-option label{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0;cursor:pointer}
+.receipt-pay-option input{accent-color:#24170f;width:16px;height:16px;flex:none}
+.receipt-pay-option p{font-size:12px;margin:6px 0;color:#665448}
+.receipt-row .amount{white-space:nowrap}
+#receipt-content .receipt-section:last-child{border:0;padding-bottom:0}
+@media(max-width:380px){#receipt-content{padding:0 10px 10px}.receipt-row{font-size:12px}}
+
+.transfer-copy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 8px;margin-top:10px;border:1px solid #24170f;border-radius:8px;background:#fff;color:#24170f;font:700 13px/1.35 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.transfer-copy:hover{background:#f5e8d2}.transfer-copy svg{flex:none}
+.receipt-pay-option #transfer-status{margin:8px 0 0;font-size:12px;color:#2f6a42}
+.receipt-pay-option #transfer-manual{box-sizing:border-box;width:100%;resize:vertical;margin-top:8px;padding:8px;font:12px/1.5 system-ui,sans-serif;color:#24170f;border:1px solid var(--line);border-radius:8px}
+
+.mascot-guide{display:block;padding:18px;background:#fbf5e9;border-radius:16px}
+.guide-top{display:flex;align-items:center;gap:14px}
+.guide-top img{width:72px;height:88px;flex:0 0 72px;object-fit:contain}
+#guide-title{font-size:clamp(20px,2.5vw,27px);letter-spacing:-.6px;line-height:1.15;margin:0 0 7px}
+#guide-greeting{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.guide-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.guide-fields .field{margin:0}.guide-phone{grid-column:1/-1}
+.guide-phone .fine{font-size:11px;line-height:1.5;margin:0}
+.guide-bottom{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.guide-bottom #guide-next{font-size:13px}
+@media(max-width:380px){.mascot-guide{padding:13px}.guide-fields{grid-template-columns:1fr}.guide-top{gap:9px}.guide-top img{width:56px;height:70px;flex-basis:56px}}
+
+.contact-required{margin:10px 0 0;font-size:12px;font-weight:650}
+.menu-quantity-note{font-size:13px;color:var(--blue);background:var(--pale);border-radius:9px;padding:10px 12px;margin:10px 0 0;line-height:1.5}
+.duration-panel{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:13px;background:var(--pale);border:1px solid var(--line);border-radius:12px;color:var(--blue)}
+.duration-panel svg{flex:0 0 24px;margin-top:1px}.duration-panel>div{min-width:0}
+.duration-panel strong{font-size:14px;line-height:1.5}.duration-panel p{margin:6px 0 0;font-size:12px;line-height:1.5}
+#finish-estimate{font-weight:700;color:var(--blue);font-size:13px}
+.counter button:disabled{opacity:.45;cursor:default}
+
+.calendar-retry{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue);font:600 12px system-ui;padding:8px 10px;cursor:pointer}
+
+/* Concepto visual: crema editorial, espresso y dorado. */
+:root{--blue:#24170f;--bright:#86521d;--ink:#24170f;--muted:#665448;--line:#e4d2b7;--pale:#f7ebd2;--bg:#f8f2e6;--gold:#cd8725;--cream:#fffcf6;--focus:#8b561b}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--cream);border-bottom:1px solid #d5b98c}nav{padding-top:11px;padding-bottom:11px}nav a{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:700;letter-spacing:-1.2px}nav img{border:1px solid #e1c99d;width:46px}.nav-note{color:#665448;font-weight:700}
+.hero{background:linear-gradient(112deg,#25180f 5%,#352216 66%,#4a2d19 100%);border-bottom:4px solid #cd8725;color:#fff5e2}
+.hero-inner{align-items:center;padding-top:34px;padding-bottom:34px;gap:32px}
+.hero h1,.advantages-title,.quote-intro h2,.step-head h2,.summary h2,#guide-title{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.65px}
+.hero h1{font-size:clamp(33px,4.5vw,55px);line-height:1.05;letter-spacing:-1.4px;color:#fff5e2}
+.hero .eyebrow{color:#e8b65b;letter-spacing:1.6px}.hero p{color:#f7e5cb;line-height:1.55}
+.hero-mascot{background:#faedda;border:1px solid #e0ad63;padding:7px;box-shadow:0 6px 26px #160c0860}.hero .hero-mascot img{background:#fff8eb}
+.hero-promos{gap:8px;margin-top:16px}.hero-promos .hero-promo{border:1px solid #a77743;background:#fff3dc0c;padding:9px 13px}.hero-promo strong{color:#f4c774;font-size:17px}.hero-promo span{color:#f7e5cb;font-size:13px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#24170f!important;background:#cd8725;border:1px solid #e7b552;padding:12px 19px;border-radius:11px;font:bold 15px system-ui,sans-serif;text-decoration:none;margin:15px 0 0;box-shadow:0 2px 0 #9c5a13;min-height:44px}.hero-cta:hover{background:#e3a745}
+.wrap{padding-top:23px}.preview-strip{font-size:12px;font-weight:650;text-align:center;line-height:1.4;background:#f4e4c6;color:#513519;padding:7px 14px;border-bottom:1px solid #dec18a}
+.advantages-title{font-size:25px;color:var(--ink)}.promises{gap:12px}.promises article{background:#fffcf6;border-color:#e2d0b5;box-shadow:0 3px 9px #5d381005}.promise-icon{background:#f4e4c6;color:#7d4a1a}.promises h2{font-weight:800;color:#24170f}
+.notice{background:#fff5df;border-color:#e3c88e;color:#604010}
+.quote-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 16px;border-top:1px solid #d9c4a5;padding-top:18px}.quote-intro h2{margin:0;font-size:32px;color:#24170f}.quote-intro p{margin:2px 0 0;color:var(--muted);font-size:13px}.quote-intro::after{content:"";width:52px;height:3px;background:#cd8725;border-radius:3px;flex-shrink:0}
+.panel,.mascot-guide{background:#fffcf6;border-color:#e2d0b5;box-shadow:0 5px 14px #57320a08}.mascot-guide{background:#fbf4e5}.guide-top img{background:#fffaf2;border:1px solid #e6d9c1}#guide-title{font-size:clamp(22px,2.5vw,29px)}
+.step-head{margin-bottom:15px}.step-head h2{font-size:23px}.num{background:#f2dfb9;color:#7d4915;border:1px solid #e5c388;font-size:14px;font-family:system-ui,sans-serif;border-radius:11px}
+.choice,.premium-choice{background:#fffdfa;border-color:#e1cdae}.choice:has(input:checked),.choice.is-selected,.premium-choice.is-selected{background:#f8ecd4;border-color:#a66a25;box-shadow:inset 0 0 0 .5px #a66a25}
+.choice input,.notes-option input,.receipt-pay-option input{accent-color:#86521d}.field input,.field select,.field textarea{background:#fffefa;border-color:#ceb799}.field input:focus,.field textarea:focus,.field select:focus,button:focus-visible,a:focus-visible,.choice:has(input:focus-visible){outline:3px solid #b17b27;outline-offset:2px}
+.quick button,.premium-choice,.premium-controls button{border-color:#ddc6a4}.quick button.active{background:#f3dfb4;border-color:#9c601d}.counter button{background:#f6e8ca;color:#5a3416}.premium-controls button[data-step="1"]{background:#3b2515;border-color:#3b2515;color:#fff3de}.benefit-panel:not(.unlocked){background:#fcf5e6}#guide-next{color:#764513}
+.requirements-info,.duration-panel{background:#f7ead2;border-color:#e4cfab}.action:not(.secondary):not(.whatsapp){background:#cd8725;color:#24170f;border:1px solid #b7771f;box-shadow:0 1px 0 #a66a25}.action.secondary{background:#fffdf8;color:#24170f;border-color:#d9c1a0}.whatsapp{background:#117343;color:#fff;border-color:#117343}#calculate{padding:14px 12px;font-weight:800}
+.summary{background:#fffaf0;border:1px solid #d2ad73;box-shadow:0 8px 23px #51330a0b}.summary h2{font-size:28px}.progress div{background:#ac6c20}.receipt{background:#fffdf7;border-color:#dbc6a6;color:#24170f}.receipt-header{background:#f7ead2;border-bottom-color:#a76c2a}.receipt-total{background:#f0d8a7;border:1px solid #d8b575;padding:14px}.receipt-total strong{font-size:32px;color:#24170f}.receipt-deposit{background:#302015;color:#fff7e7}
+.footer{color:#665448;border-top:1px solid #e0d0b8;padding-top:14px}
+
+@media(max-width:800px){.hero-inner{padding:23px 20px;gap:20px}.quote-intro h2{font-size:28px}}
+@media(max-width:600px){nav a{font-size:24px}nav img{width:38px}.hero-inner{padding:18px 15px;gap:10px}.hero h1{font-size:clamp(25px,6.6vw,35px);letter-spacing:-.8px}.hero .eyebrow{font-size:10px}.hero-inner p{font-size:14px}.hero-cta{grid-column:1/-1;width:100%;margin-top:2px;padding:10px 12px}.hero-promos{margin-top:2px}.hero-promos .hero-promo{padding:8px 10px;gap:3px 8px}.hero-promo strong{font-size:15px}.hero-promo span{font-size:12px}.wrap{padding-top:17px}.quote-intro{margin-top:13px;padding-top:13px}.quote-intro h2{font-size:25px}.quote-intro p{font-size:12px}.step-head h2{font-size:21px}.preview-strip{font-size:11px;padding:6px 10px}.summary h2{font-size:25px}}
+@media(max-width:560px){}
+@media print{.preview-strip{display:none!important}.hero-cta{display:none!important}}
+/* Revision: horizontal brand, gold controls, and integrated reference cone. */
+:root{--gold:#d7a54d;--gold-strong:#c08a2e;--gold-light:#efd092;--gold-ink:#2b1b0e}
+nav .nav-note{margin:0 auto;text-align:center}
+nav .brand-horizontal{display:block;width:clamp(124px,17vw,184px);height:auto;border-radius:7px;flex:none;object-fit:contain;mix-blend-mode:multiply}
+nav a{flex:none}
+.footer{display:flex;flex-direction:column;align-items:center;gap:8px}
+.footer .footer-brand{width:116px;height:auto;border-radius:5px;mix-blend-mode:multiply}
+#foods .choice .cone-thumb{width:54px;height:70px;flex-basis:54px;object-fit:contain;background:#fff;border-radius:8px}
+#foods .choice:has(.cone-thumb){min-height:88px}
+.choice input,.notes-option input,.receipt-pay-option input{accent-color:var(--gold-strong)}
+.counter button,.quick button,.premium-controls button,.cal-nav button{background:var(--gold);color:var(--gold-ink);border-color:var(--gold-strong);font-weight:750}
+.premium-controls button[data-step="1"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold-strong)}
+.counter button:active,.quick button:active,.premium-controls button:active,.cal-nav button:active{background:var(--gold-strong)}
+.quick button.active{background:#b87922;color:#20150e;border-color:#8a571c;box-shadow:inset 0 0 0 1px #8a571c}
+.cal-day:not(:disabled):not(.selected-day):hover{border-color:var(--gold-strong);box-shadow:inset 0 0 0 1px var(--gold-strong)}
+.cal-day.selected-day{background:var(--gold);color:var(--gold-ink);border-color:#8f5c20;box-shadow:0 0 0 1px #8f5c20}
+.cal-day.selected-day:not(:disabled){font-weight:850}
+.cal-day.selected-day.blocked-day{background:#f7ecec;color:#8d5757}
+.cal-day{min-height:38px}
+@media(max-width:600px){
+ nav{gap:8px;flex-wrap:wrap;justify-content:space-between}
+ nav a{font-size:18px;gap:7px}
+ nav a img{width:34px}
+ nav .brand-horizontal{width:126px;margin-left:auto}
+ nav .nav-note{order:3;flex:1 0 100%;text-align:left;margin:0;font-size:11px}
+ #foods .choice .cone-thumb{width:48px;height:64px;flex-basis:48px}
+ #foods .choice:has(.cone-thumb){min-height:78px}
+ .cal-day{min-height:34px}
+}
+@media(max-width:350px){nav .brand-horizontal{width:106px}nav a{font-size:16px}}
+
+/* Asistente: la mascota original acompaña la cotización sin bloquear el formulario. */
+:root{--sf-oil-avatar:url("assets/91faea7a6522d19a.webp")}
+.sf-tip{display:flex;align-items:flex-end;gap:9px;margin:16px 0 0;padding-top:12px;border-top:1px solid #e8d8bd;min-width:0}
+.sf-tip-avatar{background:var(--sf-oil-avatar) center center/contain no-repeat;background-color:#fff;display:block;height:64px;width:51px;flex:0 0 51px;border:1px solid #e5d2ad;border-radius:12px}
+.sf-tip-bubble{background:#fff7e6;border:1px solid #e2c58b;color:#38291d;border-radius:13px 13px 13px 4px;padding:10px 12px;min-width:0;flex:1;position:relative}
+.sf-tip-bubble::before{content:"";position:absolute;left:-6px;bottom:11px;width:10px;height:10px;background:#fff7e6;border-left:1px solid #e2c58b;border-bottom:1px solid #e2c58b;transform:rotate(45deg)}
+.sf-tip-bubble strong{display:block;color:#785016;font-size:11px;font-weight:800;margin:0 0 3px;letter-spacing:.025em}
+.sf-tip-bubble p{color:#38291d!important;font-size:13px!important;line-height:1.45!important;margin:0!important}
+.sf-tip.is-success .sf-tip-bubble{background:#f6e6bd;border-color:#bc8c37}
+.sf-tip.is-success .sf-tip-bubble::before{background:#f6e6bd;border-color:#bc8c37}
+.sf-tip.is-success .sf-tip-bubble strong{color:#684515}
+.sf-tip.is-updating .sf-tip-avatar{animation:sf-oil-hop .5s ease-in-out}
+.sf-tip.is-updating .sf-tip-bubble{animation:sf-bubble-in .28s ease-out}
+@keyframes sf-oil-hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-5px) rotate(-4deg)}75%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes sf-bubble-in{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+#guide-mascot{animation:sf-greeting .62s ease-out 1}
+@keyframes sf-greeting{0%{transform:translateY(7px);opacity:.5}60%{transform:translateY(-4px)}100%{transform:translateY(0);opacity:1}}
+#sf-hide-tips{display:block;cursor:pointer;background:none;border:0;padding:5px 0;margin-top:2px;color:#6a5643;font:600 12px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px}
+.sf-tips-hidden .sf-tip{display:none}
+.summary .sf-tip{margin:14px 0 9px}
+@media(max-width:600px){.sf-tip{margin-top:12px;gap:8px;padding-top:9px}.sf-tip-avatar{width:43px;height:55px;flex-basis:43px}.sf-tip-bubble{padding:8px 9px}.sf-tip-bubble p{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#guide-mascot,.sf-tip.is-updating .sf-tip-avatar,.sf-tip.is-updating .sf-tip-bubble{animation:none!important}}
+
+/* Fast quote: existing fields reorganized into two successive views. */
+#quote-intro{scroll-margin-top:16px}
+.quote-intro::after{display:none}
+.quote-intro h2:focus{outline:none}
+.quote-intro #sf-hide-tips{flex-shrink:0;text-align:right;font-size:12px;margin:0}
+.quote-stage{display:grid;gap:14px;min-width:0}
+.express-layout{grid-template-columns:minmax(0,1fr)}
+.express-layout #quote{max-width:920px;width:100%;margin-inline:auto}
+.express-menu,.express-event{display:grid;gap:14px;align-items:start;min-width:0}
+.express-menu .panel,.express-event .panel{min-width:0;padding:17px}
+.express-result{background:#fff7e8;border:1px solid #cda159;padding:22px}
+.express-result h2{font:700 23px/1.2 Georgia,"Times New Roman",serif;margin:0;color:#24170f}
+.express-total{display:block;font-size:clamp(35px,7vw,48px);font-weight:850;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.15;margin:7px 0;color:#24170f}
+.express-result .express-price-note{font-size:13px;color:#665448;margin:3px 0 14px}
+.express-breakdown{border-top:1px solid #dfc79c;padding:8px 0;display:grid;gap:5px}
+.express-breakdown>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.express-breakdown strong{font-variant-numeric:tabular-nums}
+.express-result>.fine{margin:6px 0}
+.express-result.express-ready .express-total{color:#24170f}
+.express-result .express-tip{margin-top:12px}
+.express-result #express-continue{margin-top:13px;width:100%;font-size:15px}
+.express-result #express-continue:not(:disabled){background:#d7a54d;border-color:#b57c23;color:#24170f}
+.quote-back{justify-self:start;padding:7px 0;font:700 13px system-ui;color:#785016;text-decoration:underline;text-underline-offset:3px;border:0;background:none;cursor:pointer}
+#details-stage #guide-title{margin:0 0 12px;font-size:23px}
+#details-stage .guide-top{align-items:center}
+#details-stage .guide-copy p{margin:0}
+#details-stage .guide-bottom p{margin-bottom:5px}
+#form-feedback:empty{display:none}
+#details-stage #calculate{margin-top:0}
+@media(min-width:760px){
+ .express-menu,.express-event{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .express-event section[aria-labelledby="t3"]{grid-column:2;grid-row:1 / span 2}
+ .express-event section[aria-labelledby="t4"]{grid-column:1;grid-row:1}
+ .express-event section[aria-labelledby="t6"]{grid-column:1;grid-row:2}
+ .express-event{grid-template-rows:auto 1fr}
+ .express-result{max-width:none}
+}
+@media(max-width:600px){
+ .quote-intro{align-items:flex-start;flex-wrap:wrap;gap:5px}
+ .quote-intro #sf-hide-tips{flex:1 0 100%;text-align:left}
+ .express-menu .panel,.express-event .panel,.express-result{padding:15px}
+ .express-result #express-continue{min-height:46px}
+ .express-total{font-size:39px}
+}
+
+/* Four-step linear express quote. */
+#express-stage{gap:12px}
+#express-stage>.panel{min-width:0;padding:18px}
+.express-start .sf-tip{margin:0;padding:0;border:0;align-items:center}
+.express-start .sf-tip-avatar{width:40px;height:48px;flex-basis:40px;border-radius:9px}
+.express-start .sf-tip-bubble{flex:0 1 auto;padding:9px 14px}
+.express-start .sf-tip-bubble p{font-size:14px!important}
+#express-stage .step-head{margin-bottom:13px}
+#express-stage #foods{grid-template-columns:repeat(3,minmax(0,1fr))}
+#express-stage #foods .choice{min-height:74px}
+#express-stage #quick{display:flex;flex-wrap:wrap;gap:6px}
+#express-stage #quick button{flex:1 0 45px;min-height:40px}
+#express-stage .benefit-panel{padding:10px 13px;margin-top:10px}
+#express-stage .benefit-panel summary{font-size:13px;cursor:pointer;color:#795019;font-weight:700}
+#express-stage .benefit-panel[open] summary{margin-bottom:12px}
+.express-event-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.express-event-fields h3{color:#24170f;font-size:15px;margin:0 0 8px}
+.express-event-fields .field{min-width:0}
+.express-commune{align-self:start;padding:12px;border-radius:12px;background:#fcf5e8;border:1px solid #ead9bd}
+.express-total-heading{margin-bottom:7px!important}
+.express-total-heading p{margin:2px 0;color:#665448;font-size:13px}
+.express-result .express-total{margin:12px 0 4px}
+.sauce-optional summary{cursor:pointer;font-weight:750;font-size:17px;color:#24170f}
+.sauce-optional summary .sauce-optional-tag{font:600 12px system-ui,sans-serif;color:#895e24;margin-left:6px}
+.sauce-optional[open] summary{margin-bottom:10px}
+.sauce-details-intro{font-size:13px;color:#665448;margin:0 0 13px}
+.sf-tips-hidden .express-start{display:none}
+@media(max-width:600px){
+ #express-stage>.panel{padding:15px}
+ #express-stage #foods{grid-template-columns:1fr}
+ #express-stage #foods .choice{display:flex;min-height:54px;padding:6px 9px}
+ #express-stage #foods .food-thumb{width:43px;height:40px;flex-basis:43px}
+ #express-stage #foods .cone-thumb{object-fit:contain}
+ #express-stage #foods .choice strong{text-align:left}
+ #express-stage #quick button{flex:1 0 39px;padding:7px 8px}
+ .express-event-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+ .express-commune{padding:10px}
+}
+
+.sauce-always .step-head{margin-bottom:8px}.sauce-always .sauce-groups{display:grid;gap:14px}.guide-phone label.fine{display:flex;align-items:flex-start;gap:8px;line-height:1.4;font-weight:500;margin-top:10px}.guide-phone label.fine input{width:18px;height:18px;flex:none;accent-color:#d69a28;margin:0}
+</style><style>body{margin:0!important;background:transparent!important}.wrap{max-width:100%!important;width:100%!important;padding-top:0!important;padding-left:0!important;padding-right:0!important}.preview-inframe{margin:0 0 15px;padding:10px 14px;border:1px solid #cfa76b;background:#fffaeb;border-radius:8px;font-size:13px;color:#5d4935}.hidden-refs{display:none!important}#quote-intro{scroll-margin-top:10px}html{overflow-x:hidden}</style>
+<style>
+/* Foto de catálogo y selección nativa de menú, sin alterar las tarifas. */
+#menu-price-context{margin:0 0 11px;color:#665448;font-size:13px}
+#express-stage #foods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.menu-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1.5px solid #e3d4be;border-radius:15px;background:#fffdfa;cursor:pointer;box-shadow:0 2px 6px #38210f08;transition:border-color .16s,box-shadow .16s,transform .16s;touch-action:manipulation}
+.menu-card:hover{border-color:#b68a43;box-shadow:0 6px 16px #5e3d1520;transform:translateY(-2px)}
+.menu-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.menu-card:has(.menu-radio:checked){border-color:#b77b21;box-shadow:0 0 0 2px #bb81283d,0 6px 18px #5c3b1515;background:#fff9ec}
+.menu-card:has(.menu-radio:focus-visible){outline:3px solid #8d5a18;outline-offset:3px}
+.menu-visual{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;display:grid;place-items:center;border-bottom:1px solid #eadfce}
+.menu-visual img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;display:block}
+.menu-classic .menu-visual img{object-fit:contain;padding:5%}
+.menu-indicator{position:absolute;top:9px;right:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fffdf8;border:1.5px solid #c7b38c;box-shadow:0 2px 7px #38210f23;color:transparent}
+.menu-card:has(.menu-radio:checked) .menu-indicator{background:#b67a20;border-color:#b67a20;color:white}
+.menu-caption{padding:12px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.menu-name{font:700 clamp(17px,2.1vw,21px)/1.14 Georgia,serif;letter-spacing:-.4px;color:#24170f}
+.menu-desc{font-size:13px;color:#665448;line-height:1.4;flex:1}
+.menu-price{font-size:18px;font-variant-numeric:tabular-nums;color:#24170f;line-height:1.3;margin-top:6px}
+.menu-selection{display:block;margin-top:5px;padding:8px 5px;text-align:center;font-size:12px;line-height:1.2;font-weight:750;border:1px solid #d9c5a5;border-radius:8px;color:#78501d;background:#fff}
+.menu-card:has(.menu-radio:checked) .menu-selection{background:#d7a54d;border-color:#b57c23;color:#24170f}
+@media(max-width:780px){#express-stage #foods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-caption{padding:11px}.menu-name{font-size:19px}}
+@media(max-width:380px){#express-stage #foods{gap:8px}.menu-caption{padding:9px}.menu-name{font-size:16px}.menu-desc{font-size:12px}.menu-price{font-size:16px}.menu-selection{font-size:12px}.menu-indicator{width:25px;height:25px;top:6px;right:6px}}
+@media(prefers-reduced-motion:reduce){.menu-card{transition:none}.menu-card:hover{transform:none}}
+</style><style>
+#sf-hide-tips,.sf-tip,.express-start,.guide-top,.guide-bottom,.menu-quantity-note{display:none!important}
+#express-stage>section[aria-labelledby="t1"]{background:#271911;color:#fff7e7;border:1px solid #72502f;max-width:590px;width:100%;margin-inline:auto;padding:26px 24px}
+#express-stage>section[aria-labelledby="t1"] .step-head{justify-content:center;margin:0 0 18px;text-align:center}
+#express-stage>section[aria-labelledby="t1"] .num,#express-stage>section[aria-labelledby="t1"] .step-head p{display:none}
+#express-stage>section[aria-labelledby="t1"] h2{color:#fff7e7;font:500 29px/1.2 Georgia,serif}
+#express-stage>section[aria-labelledby="t1"] h2:after{content:"";display:block;width:42px;height:2px;background:#cb9b4d;margin:12px auto 0;border-radius:2px}
+#express-stage #foods{display:grid;grid-template-columns:1fr;gap:10px}
+#foods .menu-card{display:grid;grid-template-columns:112px minmax(0,1fr) 29px;gap:17px;align-items:center;min-height:106px;padding:8px 15px 8px 8px;background:#3a271b;color:#fcf3e2;border:1px solid #71563b;border-radius:12px;transform:none;box-shadow:none}
+#foods .menu-card:hover{background:#473222;border-color:#bd9558}
+#foods .menu-card:has(input:checked){background:#4b3420;border-color:#e0b567;box-shadow:inset 0 0 0 1px #e0b567}
+#foods .menu-visual{display:block;width:100%;height:90px;aspect-ratio:auto;border:0;border-radius:8px;background:#fff;overflow:hidden;position:relative}
+#foods .menu-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#foods .menu-classic .menu-visual img{object-fit:contain;padding:3px}
+#foods .menu-name{font:500 20px/1.28 Georgia,serif;color:#fff5e5;letter-spacing:0;overflow-wrap:break-word}
+#foods .menu-indicator{position:static;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;color:transparent;background:transparent;border:1px solid #c4a16c;box-shadow:none;font-size:17px}
+#foods .menu-card:has(input:checked) .menu-indicator{color:#302015;background:#d9ab5e;border-color:#d9ab5e}
+#express-stage>section[aria-labelledby="t4"],#stage1-result{max-width:590px;width:100%;margin-inline:auto}
+#express-stage>section[aria-labelledby="t4"] .step-head .num{display:none}
+#express-stage #quick button,.counter button{background:#f0dfbc!important;color:#4a2e13!important;border:1px solid #bd8c40!important;min-height:46px}
+#express-stage #quick button.active,.counter button:hover{background:#d5a34d!important;color:#2b1c11!important;border-color:#a76e1e!important}
+#express-stage .benefit-panel{display:none}
+.stage1-result{background:#fff9ec;border:1px solid #d7b77e;text-align:center;padding:22px!important}
+.stage1-result h2{margin:0;font:600 25px/1.2 Georgia,serif;color:#271911}
+#stage1-total{display:block;color:#271911;font:700 clamp(34px,7vw,50px)/1.1 Georgia,serif;margin:10px 0 3px;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.stage1-meta,.stage1-disclaimer{font-size:14px;color:#665448;margin:6px 0}
+.stage1-benefits{margin:16px 0;text-align:left;padding:13px 15px;background:#f3e4c9;border:1px solid #e5cea8;border-radius:11px;color:#4e361e}
+.stage1-benefits p{margin:6px 0;font-size:14px;line-height:1.5}
+.decision-block{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border-top:1px solid #e2ceb0;padding:15px 0 0}
+.decision-block img{display:block;width:74px;height:92px;object-fit:contain;background:#fff;border-radius:9px}
+.decision-block p{font-size:17px;color:#271911;margin:0 0 10px;font-weight:650}
+.decision-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.decision-actions button{padding:12px 15px;min-height:44px;border-radius:9px;font:700 14px system-ui;cursor:pointer;flex:1}
+.decision-yes{background:#d4a04c;border:1px solid #b47b27;color:#25180e}
+.decision-no{background:#fffdf8;border:1px solid #c5ab83;color:#5d4028}
+.decision-actions button:disabled{opacity:.48;cursor:default}
+.stage1-feedback{margin-top:18px;padding:17px;border-top:1px solid #d7b77e;text-align:left;background:#fffdf8;border-radius:10px}
+.stage1-feedback h3{font:600 22px Georgia,serif;color:#271911;margin:0 0 5px}
+.stage1-feedback p{margin:8px 0;font-size:14px}
+.feedback-reasons{border:0;margin:10px 0;padding:0;display:grid;gap:7px}
+.feedback-reasons label{display:flex;gap:10px;align-items:center;border:1px solid #e3d1b7;background:#fff;border-radius:9px;padding:10px;min-height:44px;cursor:pointer;font-size:14px}
+.feedback-reasons label:has(input:checked){background:#faedd3;border-color:#b8802e}
+.feedback-reasons input{accent-color:#b8802e;width:18px;height:18px;margin:0}
+#feedback-comment{width:100%;padding:10px;border:1px solid #c5ab83;border-radius:8px;resize:vertical;font:14px system-ui;margin-top:6px}
+#feedback-other-wrap label{font-size:14px;font-weight:600}
+#feedback-status:empty{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:460px){#express-stage>section[aria-labelledby="t1"]{padding:23px 13px 16px}#express-stage>section[aria-labelledby="t1"] h2{font-size:25px}#foods .menu-card{grid-template-columns:86px minmax(0,1fr) 24px;gap:11px;min-height:89px;padding:6px 10px 6px 6px}#foods .menu-visual{height:77px}#foods .menu-name{font-size:17px}#foods .menu-indicator{width:23px;height:23px}.decision-block{grid-template-columns:59px 1fr;gap:10px}.decision-block img{width:59px;height:74px}.stage1-result{padding:16px!important}.decision-actions button{padding:11px 8px}}
+</style><style>
+.draft-tools{justify-content:flex-end;margin:0}
+.draft-tools #clear-draft{font-size:13px;color:#70502d}
+#quote-intro{max-width:590px;margin:0 auto 14px;padding:0 0 10px}
+#quote-intro h2{font-size:clamp(25px,5vw,33px)}
+#quote-intro p:empty{display:none}
+#event-stage,#details-stage{max-width:590px;width:100%;margin-inline:auto;gap:13px}
+#event-stage>.panel{padding:18px}
+#event-stage>.panel .step-head{margin-bottom:12px}
+#event-stage .express-event-fields{grid-template-columns:1fr;gap:16px}
+#event-stage .express-commune{background:#fffdfa;padding:0;border:0}
+#event-stage .express-commune h3{display:none}
+#event-stage .field label,#event-stage .express-date h3{font-size:15px;font-weight:650}
+#event-stage #cal-status,#event-stage #date-note{font-size:12px}
+#event-stage #calculate{background:#d7a54d;color:#271911;border:1px solid #b7832b;border-radius:11px;min-height:50px;margin:0}
+#event-stage #calculate:hover{background:#e1b560}
+#event-stage .panel.sauce-always{background:#271911;border:1px solid #72502f;color:#fff7e7;padding:23px 18px}
+#sauce-details h2{font:500 26px/1.2 Georgia,serif;color:#fff7e7;text-align:center;margin:0 0 8px}
+#sauce-details .step-head{justify-content:center}
+#sauce-details .sauce-groups{display:grid;grid-template-columns:1fr;gap:18px}
+#sauce-details h3{color:#fbe8ca;font:500 18px Georgia,serif;margin:0 0 5px}
+#sauce-details .group-note,#sauce-details #premium-note{color:#dfcbb0;font-size:13px;margin-bottom:8px}
+#sauce-details .sauce-list{display:grid;grid-template-columns:1fr;gap:8px}
+#sauce-details .choice,#sauce-details .premium-choice{background:#3a271b;border:1px solid #71563b;color:#fff5e5;border-radius:11px;min-height:58px;padding:10px}
+#sauce-details .choice.is-selected,#sauce-details .premium-choice.is-selected{background:#4b3420;border-color:#d3a758}
+#sauce-details .choice strong,#sauce-details .premium-main strong{font:500 17px/1.3 Georgia,serif;color:#fff5e5}
+#sauce-details .choice input{accent-color:#d4a04c;margin-left:auto}
+#sauce-details .sauce-thumb{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%}
+#sauce-details .premium-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+#sauce-details .premium-main{gap:10px;min-width:0}
+#sauce-details .premium-main small{display:block;color:#e2cbac;font-size:12px}
+#sauce-details .premium-controls{gap:7px}
+#sauce-details .premium-controls button{background:#d3a357!important;color:#2b1c11!important;border:1px solid #d3a357!important;width:36px;height:38px}
+#sauce-details .premium-controls button:disabled{opacity:.42}
+#sauce-details .premium-quantity{color:#fff5e5}
+#sauce-details .premium-main .sauce-thumb{flex:none}
+#quote-layout.express-layout #summary{width:100%;max-width:590px;margin-inline:auto}
+#quote-layout.express-layout #summary[hidden],#event-stage[hidden],#details-stage[hidden],#decision-actions[hidden]{display:none!important}
+#details-stage{margin-bottom:0}
+.decision-mascot{position:relative;width:74px;height:92px;isolation:isolate}
+.decision-mascot img{position:relative;z-index:1}
+.decision-mascot i{position:absolute;z-index:0;width:8px;height:8px;background:#d3a352;transform:rotate(45deg);border-radius:2px;opacity:0}
+.decision-mascot i:nth-of-type(1){top:8px;left:0;--dx:-17px;--dy:-18px}
+.decision-mascot i:nth-of-type(2){top:16px;right:0;--dx:21px;--dy:-17px}
+.decision-mascot i:nth-of-type(3){bottom:14px;left:1px;--dx:-19px;--dy:12px}
+.decision-mascot i:nth-of-type(4){bottom:22px;right:2px;--dx:18px;--dy:12px}
+.decision-block.celebrating .decision-mascot img{animation:sf-celebrate .86s ease-in-out both}
+.decision-block.celebrating .decision-mascot i{animation:sf-spark .95s ease-out both}
+.decision-block.celebrating #decision-text{color:#754913;font-size:19px;line-height:1.3}
+.stage-enter{animation:sf-enter .42s ease-out}
+@keyframes sf-celebrate{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-5deg)}55%{transform:translateY(-5px) rotate(5deg)}75%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes sf-spark{0%{opacity:0;transform:translate(0,0) rotate(45deg) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(130deg) scale(.8)}}
+@keyframes sf-enter{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:460px){#event-stage>.panel{padding:15px}#event-stage .panel.sauce-always{padding:20px 13px}#sauce-details .sauce-thumb{width:38px;height:38px}#sauce-details .premium-controls button{width:30px;height:38px}#sauce-details .premium-controls{gap:5px}#sauce-details .premium-main{gap:7px}#sauce-details .premium-main strong{font-size:15px}.decision-mascot{width:59px;height:74px}}
+@media(prefers-reduced-motion:reduce){.decision-block.celebrating .decision-mascot img,.decision-block.celebrating .decision-mascot i,.stage-enter{animation:none}}
+
+/* Assistance is an optional disclosure, never a required form step. */
+#event-stage .express-event-card{padding:24px 18px}
+#express-event-title{font:500 clamp(23px,5vw,28px)/1.2 Georgia,serif;color:#271911;margin:0}
+.senior-assistance{margin:0 0 20px}
+.senior-help-toggle{display:inline-flex;align-items:center;gap:9px;background:#d7a54d;color:#271911;border:1px solid #a97728;border-radius:9px;min-height:48px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.senior-help-toggle::after{content:'+';font-size:21px;line-height:1;font-weight:500;margin-left:3px}
+.senior-help-toggle[aria-expanded=true]::after{content:'−'}
+.senior-help-toggle:hover{background:#e3b564}
+.senior-help-options{background:#fbf0dc;border:1px solid #d5b786;border-radius:12px;padding:14px;margin-top:10px;display:grid;gap:10px}
+.senior-help-options[hidden]{display:none!important}
+.senior-help-options p{margin:0;font-size:16px;line-height:1.4;color:#49301b}
+.senior-help-link{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.35;border:1px solid #9b7337;border-radius:9px;text-decoration:none;padding:10px 12px;font-weight:700;font-size:16px;background:#fffdf7;color:#2e2015}
+.senior-help-link small{font-size:14px;font-weight:500;line-height:1.4;margin-top:3px}
+.senior-help-link.senior-whatsapp{background:#302015;color:#fff7e7;border-color:#302015}
+.senior-help-link:hover{filter:brightness(1.06)}
+#event-stage .express-event-fields .field input,#event-stage .express-event-fields .field select{min-height:48px;font-size:16px}
+#event-stage .express-event-fields .field label{font-size:16px}
+@media(max-width:460px){#event-stage .express-event-card{padding:19px 15px}}
+#pricing-status:not([hidden]){max-width:590px;margin:8px auto;padding:12px;color:#64451c;text-align:center}#pricing-retry{background:#d7a54d;border:1px solid #b7832b;color:#271911;border-radius:8px;padding:8px 12px;margin-left:5px;cursor:pointer}</style></head><body><div class="hidden-refs" aria-hidden="true"><strong id="promo-discount">10% de descuento</strong><strong id="promo-threshold">Más de 100 personas</strong><figure class="hero-mascot"><img src="assets/91faea7a6522d19a.webp" width="208" height="260" alt="Mascota de Santo Frito: botella de aceite con delantal azul marino y un cono de papas fritas"></figure></div><main class="wrap"><noscript><p class="notice">El cotizador necesita JavaScript. Abre la página publicada en Safari o Chrome. Puedes contactar directamente por <a href="#inicio">WhatsApp: +56 9 4103 8079</a>.</p></noscript><div class="quote-intro" id="quote-intro"><div><h2 id="quote-phase-heading" tabindex="-1">Cotización express</h2><p id="quote-phase-description">Elige tu menú y la cantidad de personas.</p></div><button id="sf-hide-tips" type="button" aria-pressed="false">Ocultar consejos del asistente</button></div><div class="layout express-layout" id="quote-layout"><form id="quote" class="form" novalidate><div class="draft-tools"><button type="button" id="clear-draft">Empezar de nuevo</button></div><div id="express-stage" class="quote-stage"><div class="express-start"></div><section class="panel" aria-labelledby="t1"><div class="step-head"><div class="num">01</div><div><h2 id="t1">Elige tu menú</h2><p>Selecciona tu menú.</p></div></div><div id="foods" role="radiogroup" aria-label="Elige tu menú"><label class="menu-card menu-classic"><input class="menu-radio" type="radio" name="menu" value="fries" checked><span class="menu-visual"><img src="assets/menu-clasico.webp" alt="" decoding="async"></span><span class="menu-name">Papas fritas</span><span class="menu-indicator" aria-hidden="true">✓</span></label><label class="menu-card"><input class="menu-radio" type="radio" name="menu" value="nuggets"><span class="menu-visual"><img src="assets/menu-nuggets.webp" alt="" decoding="async"></span><span class="menu-name">Papas fritas + nuggets</span><span class="menu-indicator" aria-hidden="true">✓</span></label><label class="menu-card"><input class="menu-radio" type="radio" name="menu" value="rings"><span class="menu-visual"><img src="assets/menu-aros.webp" alt="" decoding="async"></span><span class="menu-name">Papas fritas + aros de cebolla</span><span class="menu-indicator" aria-hidden="true">✓</span></label><label class="menu-card"><input class="menu-radio" type="radio" name="menu" value="both"><span class="menu-visual"><img src="assets/menu-completo.webp" alt="" decoding="async"></span><span class="menu-name">Papas fritas + nuggets + aros de cebolla</span><span class="menu-indicator" aria-hidden="true">✓</span></label></div><p class="menu-quantity-note" id="menu-quantity-note" aria-live="polite"></p></section><section class="panel" aria-labelledby="t4"><div class="step-head"><div class="num">02</div><div><h2 id="t4">Cantidad de invitados</h2></div></div><div class="field"><label for="guests">Número de personas</label><div class="counter"><button type="button" id="minus" aria-label="Restar una persona">−</button><input id="guests" type="number" min="30" max="200" step="1" value="" inputmode="numeric" placeholder="30" required><button type="button" id="plus" aria-label="Agregar una persona">+</button></div></div><div class="quick" id="quick"><button type="button" data-n="30">30</button><button type="button" data-n="50">50</button><button type="button" data-n="80">80</button><button type="button" data-n="100">100</button><button type="button" data-n="120">120</button><button type="button" data-n="150">150</button><button type="button" data-n="200">200</button></div><p class="fine" id="guest-note"></p><details class="benefit-panel"><summary>Ver beneficios y descuentos</summary><div class="benefit-head"><strong>Beneficios para tu evento</strong><span id="benefit-count">50 de 101 invitados</span></div><div class="benefit-track" id="benefit-progress" role="progressbar" aria-label="Invitados para obtener beneficios" aria-valuemin="0" aria-valuemax="101" aria-valuenow="50"><div id="benefit-bar"></div></div><p id="benefit-message" role="status" aria-live="polite"></p><div class="benefit-items"><span id="benefit-travel">Traslado gratis</span><span id="benefit-sauces">Una porción de cada salsa especial incluida</span></div><p id="benefit-date" class="fine"></p></details></section><div id="pricing-status" class="fine" role="status" hidden><span id="pricing-status-text"></span> <button type="button" id="pricing-retry" hidden>Reintentar</button></div><section class="panel stage1-result" id="stage1-result" aria-labelledby="stage1-result-title" hidden>
+<h2 id="stage1-result-title">Tu precio referencial</h2><output id="stage1-total" aria-live="polite" aria-atomic="true">—</output>
+<p class="stage1-meta" id="stage1-meta"></p>
+<p class="stage1-disclaimer">Puede disminuir con descuentos y variar por traslado o extras.</p>
+<div class="stage1-benefits"><strong>Beneficios disponibles</strong><p id="stage1-weekday"></p><p id="stage1-threshold"></p></div>
+<div class="decision-block" id="decision-block"><div class="decision-mascot"><img src="assets/91faea7a6522d19a.webp" alt="Mascota Santo Frito" width="74" height="92"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><div><p id="decision-text" aria-live="polite">¿Deseas continuar con tu cotización?</p><div class="decision-actions" id="decision-actions"><button type="button" class="decision-yes" id="decision-yes">Sí, continuar</button><button type="button" class="decision-no" id="decision-no">No, gracias</button></div></div></div>
+<section id="stage1-feedback" class="stage1-feedback" hidden aria-labelledby="feedback-title"><h3 id="feedback-title">¡Gracias por visitarnos!</h3><p>¿Por qué decidiste no continuar?</p>
+<fieldset class="feedback-reasons"><legend class="sr-only">Selecciona un motivo (opcional)</legend>
+<label><input type="radio" name="feedback-reason" value="not_interested">No estoy interesado</label>
+<label><input type="radio" name="feedback-reason" value="price">No estoy de acuerdo con el precio</label>
+<label><input type="radio" name="feedback-reason" value="browsing">Solo estaba viendo</label>
+<label><input type="radio" name="feedback-reason" value="other">Otras opciones</label>
+</fieldset><div id="feedback-other-wrap" hidden><label for="feedback-comment">Cuéntanos tu motivo</label><textarea id="feedback-comment" maxlength="1000" rows="3" placeholder="Escribe tu comentario"></textarea></div>
+<div class="decision-actions"><button type="button" id="send-feedback" class="decision-yes" disabled>Enviar comentario</button><button type="button" id="feedback-skip" class="decision-no">Omitir</button></div>
+<p id="feedback-status" role="status" aria-live="polite"></p></section>
+</section></div><div id="event-stage" class="quote-stage" hidden><button type="button" class="quote-back" id="event-back">Volver a cotización express</button><section class="panel sauce-always" id="sauce-details" aria-labelledby="t2"><div class="step-head"><div><h2 id="t2">Elige tus salsas</h2></div></div><div class="sauce-groups"><div><h3>Salsas base</h3><p class="group-note">Incluidas</p><div class="sauce-list"><label class="choice" for="sauce-4"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2239%22%20rx%3D%2219%22%20ry%3D%225%22%20fill%3D%22%23172743%22%20opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce4%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23b82520%22%2F%3E%3Cpath%20d%3D%22M13%2024c4-11%2023-11%2024%200%200%207-11%2010-17%205-5-4%202-10%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23ec5a42%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2019c1-4%205-8%2010-9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.55%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>Ketchup</strong></span><input id="sauce-4" type="checkbox" name="sauce" value="Ketchup"></label><label class="choice" for="sauce-5"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2239%22%20rx%3D%2219%22%20ry%3D%225%22%20fill%3D%22%23172743%22%20opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce4%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23f3e4b9%22%2F%3E%3Cpath%20d%3D%22M13%2024c4-11%2023-11%2024%200%200%207-11%2010-17%205-5-4%202-10%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23fff8df%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2019c1-4%205-8%2010-9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.55%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>Mayonesa</strong></span><input id="sauce-5" type="checkbox" name="sauce" value="Mayonesa"></label><label class="choice" for="sauce-6"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2239%22%20rx%3D%2219%22%20ry%3D%225%22%20fill%3D%22%23172743%22%20opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce4%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23cb8c0b%22%2F%3E%3Cpath%20d%3D%22M13%2024c4-11%2023-11%2024%200%200%207-11%2010-17%205-5-4%202-10%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23f3bf43%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2019c1-4%205-8%2010-9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.55%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>Mostaza</strong></span><input id="sauce-6" type="checkbox" name="sauce" value="Mostaza"></label></div></div><div><h3>Salsas premium extra</h3><p class="group-note" id="premium-note">Precio por porción. Para más de 100 invitados, la primera porción de cada salsa está incluida.</p><div class="sauce-list"><div class="premium-choice" data-premium="BBQ"><div class="premium-main"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2239%22%20rx%3D%2219%22%20ry%3D%225%22%20fill%3D%22%23172743%22%20opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce4%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%2366301c%22%2F%3E%3Cpath%20d%3D%22M13%2024c4-11%2023-11%2024%200%200%207-11%2010-17%205-5-4%202-10%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23a65a35%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2019c1-4%205-8%2010-9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.55%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>BBQ</strong><small id="premium-price-7">$1.000 por porción</small></span></div><div class="premium-controls"><button type="button" data-step="-1" aria-label="Quitar una porción de BBQ" disabled>−</button><output class="premium-quantity" aria-label="Cantidad de BBQ" aria-live="polite">0</output><button type="button" data-step="1" aria-label="Agregar una porción de BBQ">+</button></div></div><div class="premium-choice" data-premium="Salsa tártara"><div class="premium-main"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2239%22%20rx%3D%2219%22%20ry%3D%225%22%20fill%3D%22%23172743%22%20opacity%3D%22.10%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2221%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce4%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23e9dfbd%22%2F%3E%3Cpath%20d%3D%22M13%2024c4-11%2023-11%2024%200%200%207-11%2010-17%205-5-4%202-10%208-7%22%20fill%3D%22none%22%20stroke%3D%22%23fff7dc%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2019c1-4%205-8%2010-9%22%20fill%3D%22none%22%20stroke%3D%22white%22%20opacity%3D%22.55%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23778c49%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2222%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2231%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2219%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2229%22%20r%3D%221.1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>Salsa tártara</strong><small id="premium-price-8">$1.500 por porción</small></span></div><div class="premium-controls"><button type="button" data-step="-1" aria-label="Quitar una porción de Salsa tártara" disabled>−</button><output class="premium-quantity" aria-label="Cantidad de Salsa tártara" aria-live="polite">0</output><button type="button" data-step="1" aria-label="Agregar una porción de Salsa tártara">+</button></div></div><div class="premium-choice" data-premium="Salsa Big Mac"><div class="premium-main"><img class="sauce-thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222%22%20fill%3D%22%23f7f4ec%22%20stroke%3D%22%23c9c3b7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23dca071%22%2F%3E%3Cpath%20d%3D%22M12%2024c4-10%2020-13%2023-3s-8%2015-16%208c-4-4%206-10%2010-4%22%20fill%3D%22none%22%20stroke%3D%22%23f2c8a1%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%238d6a42%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2229%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2216%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2233%22%20r%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="36" height="36" decoding="async"><span class="sauce-text"><strong>Salsa Big Mac</strong><small id="premium-price-12">$2.000 por porción</small></span></div><div class="premium-controls"><button type="button" data-step="-1" aria-label="Quitar una porción de Salsa Big Mac" disabled>−</button><output class="premium-quantity" aria-label="Cantidad de Salsa Big Mac" aria-live="polite">0</output><button type="button" data-step="1" aria-label="Agregar una porción de Salsa Big Mac">+</button></div></div></div></div></div></section><section class="panel express-event-card" aria-labelledby="express-event-title"><div class="step-head"><div><h2 id="express-event-title">Datos del evento</h2></div></div><div class="senior-assistance"><button type="button" id="senior-help-toggle" class="senior-help-toggle" aria-expanded="false" aria-controls="senior-help-options">Opción adulto mayor</button><div id="senior-help-options" class="senior-help-options" hidden><p>Te ayudamos a completar tu cotización.</p><a class="senior-help-link senior-call" href="tel:+56941038079" target="_top"><span>Llamar ahora</span><small>+56 9 4103 8079</small></a><a class="senior-help-link senior-whatsapp" href="https://wa.me/56941038079?text=Hola%2C%20Santo%20Frito.%20Necesito%20ayuda%20para%20completar%20la%20cotizaci%C3%B3n%20de%20mi%20evento.%20%C2%BFPodr%C3%ADan%20orientarme%20por%20WhatsApp%3F%20Muchas%20gracias." target="_blank" rel="noopener noreferrer"><span>Escribir por WhatsApp</span><small>Te atendemos personalmente</small></a></div></div><div class="express-event-fields"><div class="express-date"><h3 id="t3">Fecha del evento</h3><div class="availability-calendar" aria-label="Calendario de fechas del evento"><div class="cal-nav"><button id="cal-prev" type="button" aria-label="Mes anterior">‹</button><strong id="cal-month" aria-live="polite"></strong><button id="cal-next" type="button" aria-label="Mes siguiente">›</button></div><div class="cal-grid cal-week" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div class="cal-grid" id="cal-days" role="group" aria-label="Días del mes"></div><div class="cal-legend"><span><i class="legend-discount"></i><span id="calendar-discount-label">10% de descuento</span></span><span><i class="legend-blocked"></i>No disponible</span><span><i class="legend-pending"></i>Por confirmar</span></div><p class="fine" id="cal-status">Consultando disponibilidad actualizada…</p><noscript><p class="fine">Activa JavaScript en tu navegador para seleccionar una fecha y calcular la cotización.</p></noscript><button type="button" class="calendar-retry" id="calendar-retry" hidden>Actualizar disponibilidad</button></div><div class="field"><label for="date">Fecha seleccionada</label><input id="date" type="date" required></div><p class="fine" id="date-note">Consulta de disponibilidad pendiente.</p></div><div class="express-commune"><h3 id="t6">Lugar del evento</h3><div class="field"><label for="commune">Comuna del evento</label><select id="commune" name="commune" required><option value="" disabled selected>Selecciona una comuna</option><optgroup label="Provincia de Santiago"><option value="Cerrillos">Cerrillos</option><option value="Cerro Navia">Cerro Navia</option><option value="Conchalí">Conchalí</option><option value="El Bosque">El Bosque</option><option value="Estación Central">Estación Central</option><option value="Huechuraba">Huechuraba</option><option value="Independencia">Independencia</option><option value="La Cisterna">La Cisterna</option><option value="La Florida">La Florida</option><option value="La Granja">La Granja</option><option value="La Pintana">La Pintana</option><option value="La Reina">La Reina</option><option value="Las Condes">Las Condes</option><option value="Lo Barnechea">Lo Barnechea</option><option value="Lo Espejo">Lo Espejo</option><option value="Lo Prado">Lo Prado</option><option value="Macul">Macul</option><option value="Maipú">Maipú</option><option value="Ñuñoa">Ñuñoa</option><option value="Pedro Aguirre Cerda">Pedro Aguirre Cerda</option><option value="Peñalolén">Peñalolén</option><option value="Providencia">Providencia</option><option value="Pudahuel">Pudahuel</option><option value="Quilicura">Quilicura</option><option value="Quinta Normal">Quinta Normal</option><option value="Recoleta">Recoleta</option><option value="Renca">Renca</option><option value="San Joaquín">San Joaquín</option><option value="San Miguel">San Miguel</option><option value="San Ramón">San Ramón</option><option value="Santiago">Santiago</option><option value="Vitacura">Vitacura</option></optgroup><optgroup label="Provincia de Cordillera"><option value="Pirque">Pirque</option><option value="Puente Alto">Puente Alto</option><option value="San José de Maipo">San José de Maipo</option></optgroup><optgroup label="Provincia de Chacabuco"><option value="Colina">Colina</option><option value="Lampa">Lampa</option><option value="Tiltil">Tiltil</option></optgroup><optgroup label="Provincia de Maipo"><option value="Buin">Buin</option><option value="Calera de Tango">Calera de Tango</option><option value="Paine">Paine</option><option value="San Bernardo">San Bernardo</option></optgroup><optgroup label="Provincia de Melipilla"><option value="Alhué">Alhué</option><option value="Curacaví">Curacaví</option><option value="María Pinto">María Pinto</option><option value="Melipilla">Melipilla</option><option value="San Pedro">San Pedro</option></optgroup><optgroup label="Provincia de Talagante"><option value="El Monte">El Monte</option><option value="Isla de Maipo">Isla de Maipo</option><option value="Padre Hurtado">Padre Hurtado</option><option value="Peñaflor">Peñaflor</option><option value="Talagante">Talagante</option></optgroup></select></div></div><div class="field event-address"><label for="address">Dirección del evento</label><input id="address" maxlength="180" placeholder="Ej. Avenida Principal 123" required></div><div class="field event-email"><label for="customer-email">Correo electrónico</label><input id="customer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@correo.cl" required></div></div></section><p id="form-feedback" class="fine" role="status" aria-live="polite"></p><button class="action" id="calculate" type="button">Revisar mi cotización</button></div><div id="details-stage" class="quote-stage" hidden><button type="button" class="quote-back" id="express-back">Volver a los datos del evento</button></div></form><aside class="panel summary" id="summary" tabindex="-1" hidden><h2>Tu cotización</h2><p>Revisa tu pedido.</p><article class="receipt" id="receipt"><div class="receipt-header"><img id="receipt-logo" src="assets/49152e1f0b9be48c.webp" alt="Logo Santo Frito" width="110" height="100"><div class="receipt-kicker">SANTO FRITO · FRITURAS</div><h3>Cotización referencial</h3><p>Resumen de tu evento</p></div><div id="receipt-content"></div></article><button type="button" class="action secondary" id="download-receipt" disabled>Guardar cotización como imagen (PNG)</button><button type="button" class="action secondary" id="share-receipt" disabled hidden>Compartir imagen de cotización</button><a class="action whatsapp" id="send" aria-disabled="true" role="link" target="_blank" rel="noopener noreferrer">Enviar cotización por WhatsApp</a><a class="contact" href="https://wa.me/56941038079" target="_blank" rel="noopener noreferrer">WhatsApp comercial: +56 9 4103 8079</a><button type="button" class="action secondary" id="copy" disabled>Copiar mi cotización</button><div class="message" id="message" role="status"></div><p class="fine">La cotización no reserva una fecha. El precio final y la disponibilidad deben confirmarse.</p></aside></div></main><script>window.SANTO_FRITO_AVAILABILITY={blockedDates:[]};</script><script>
+// Tarifas internas configuradas. Confirmar precio final antes de publicar.
+const CONFIG={demo:false,whatsapp:'56941038079',minGuests:30,maxGuests:200,menuPrices:{fries:{base:95000,first:1500,second:850},nuggets:{base:115000,first:2000,second:1350},rings:{base:97500,first:1540,second:875},both:{base:120000,first:2100,second:1450}},baseSaucePrice:0,production:{fryers:3,friesPerHour:20,nuggetsPerHour:45,ringsPerHour:40,bufferPercent:15},weekdayDiscount:0.10,premiumPrices:{"BBQ":1000,"Salsa tártara":1500,"Salsa Big Mac":2000},premiumThreshold:100,shipping:{preferredCommunes:["Lo Barnechea","Las Condes","Vitacura","Providencia","Colina"],preferred:5000,standard:7500}};
+const $=id=>document.getElementById(id);const clp=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);const now=new Date();const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((a,p)=>(a[p.type]=p.value,a),{});const todayISO=today.year+'-'+today.month+'-'+today.day;
+$('date').min=todayISO;$('guests').min=CONFIG.minGuests;$('guests').max=CONFIG.maxGuests;$('guest-note').textContent=`Contratación desde ${CONFIG.minGuests} hasta ${CONFIG.maxGuests} personas.`;
+document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{setGuests(Number(b.dataset.n));}));
+function setGuests(n){$('guests').value=String(Math.min(CONFIG.maxGuests,Math.max(CONFIG.minGuests,Math.round(Number(n)||1))));render();}function changeGuests(d){const value=$('guests').value;const current=Number(value)||CONFIG.minGuests;setGuests(value?current+d:CONFIG.minGuests);}$('minus').addEventListener('click',()=>changeGuests(-1));$('plus').addEventListener('click',()=>changeGuests(1));$('guests').addEventListener('blur',()=>{if($('guests').value)setGuests($('guests').value);});
+function selected(name){if(name==='food'){const mode=document.querySelector('input[name="menu"]:checked')?.value||'fries';return ['Papas fritas',...(['nuggets','both'].includes(mode)?['Nuggets']:[]),...(['rings','both'].includes(mode)?['Aros de cebolla']:[])];}return [...document.querySelectorAll(`input[name=${name}]:checked`)].map(e=>e.value)}
+function menuMode(f){const nuggets=f.includes('Nuggets'),rings=f.includes('Aros de cebolla');return nuggets?(rings?'both':'nuggets'):(rings?'rings':'fries')}
+function validGuests(n){return Number.isInteger(n)&&n>=CONFIG.minGuests&&n<=CONFIG.maxGuests}
+function tierPrice(n,scale){return scale.base+(Math.min(n,80)-30)*scale.first+Math.max(0,n-80)*scale.second}
+function priceFries(n){return validGuests(n)?tierPrice(n,CONFIG.menuPrices.fries):0}
+function priceNuggets(n){return validGuests(n)?tierPrice(n,CONFIG.menuPrices.nuggets):0}
+function priceRings(n){return validGuests(n)?tierPrice(n,CONFIG.menuPrices.rings):0}
+function priceBoth(n){return validGuests(n)?tierPrice(n,CONFIG.menuPrices.both):0}
+function menuPrice(f,n){return ({fries:priceFries,nuggets:priceNuggets,rings:priceRings,both:priceBoth})[menuMode(f)](n)}
+function productQuantities(f,n){
+ if(!validGuests(n))return [];
+ const mode=menuMode(f),items=[{name:'Papas fritas',quantity:mode==='fries'?Math.ceil(n*1.5):n,unit:'conos'}];
+ if(f.includes('Nuggets'))items.push({name:'Nuggets',quantity:n,unit:'porciones'});
+ if(f.includes('Aros de cebolla'))items.push({name:'Aros de cebolla',quantity:n,unit:'porciones',gramsPerPortion:60});
+ return items;
+}
+function durationMinutes(f,n){
+ if(!validGuests(n))return null;
+ const p=CONFIG.production,mode=menuMode(f),cones=mode==='fries'?Math.ceil(n*1.5):n;
+ const friesMinutes=cones*60/((mode==='fries'?p.fryers:p.fryers-1)*p.friesPerHour);
+ const extraMinutes=(f.includes('Nuggets')?n*60/p.nuggetsPerHour:0)+(f.includes('Aros de cebolla')?n*60/p.ringsPerHour:0);
+ const production=Math.max(friesMinutes,extraMinutes);
+ // Avoid rounding an exact whole minute up due solely to floating-point noise.
+ return Math.ceil(production*(100+p.bufferPercent)/100-1e-9);
+}
+function durationLabel(minutes){if(minutes===null||!Number.isFinite(minutes))return '—';const hours=Math.floor(minutes/60),mins=minutes%60;return (hours?hours+' '+(hours===1?'hora':'horas'):'')+(hours&&mins?' y ':'')+(mins||!hours?mins+' '+(mins===1?'minuto':'minutos'):'')}
+function finishLabel(start,minutes){if(minutes===null||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(start))return '—';const [h,m]=start.split(':').map(Number),end=h*60+m+minutes,days=Math.floor(end/1440),clock=String(Math.floor(end%1440/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0');return clock+' h'+(days===1?' (día siguiente)':days>1?' (+'+days+' días)':'')}
+function productLabel(item){return item.name+' × '+item.quantity+' '+item.unit}
+function validContactEmail(email){return email.length<=254&&/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email.trim())}
+function getQuote(){
+ const customerEmail=$('customer-email').value.trim(),contactOK=validContactEmail(customerEmail);
+ const f=selected('food'),base=selected('sauce'),date=$('date').value,n=Number($('guests').value),commune=$('commune').value.trim(),address=$('address').value.trim();
+ const nOK=Number.isInteger(n)&&n>=CONFIG.minGuests&&n<=CONFIG.maxGuests,dOK=!!date&&date>=todayISO&&!dateConflict(date),locOK=!!commune&&!!address,calc=nOK;
+ const promo=nOK&&n>CONFIG.premiumThreshold,premiumItems=calculatePremium(premiumQuantities,promo),premium=premiumItems.filter(x=>x.quantity>0).map(x=>x.name+' × '+x.quantity),s=[...base,...premium],premiumPrice=premiumItems.reduce((sum,x)=>sum+x.cost,0);
+ const foodPrice=menuPrice(f,n),unitPrice=calc?foodPrice/n:0,basePrice=base.length*CONFIG.baseSaucePrice,servicePrice=foodPrice+basePrice,products=productQuantities(f,n),duration=durationMinutes(f,n),day=dOK?new Date(date+'T12:00:00').getDay():0,eligible=dOK&&CONFIG.weekdayDiscount>0&&day>=1&&day<=4,discount=calc&&eligible?Math.round((servicePrice+premiumPrice)*CONFIG.weekdayDiscount):0,shippingPrice=promo?0:commune?(CONFIG.shipping.preferredCommunes.includes(commune)?CONFIG.shipping.preferred:CONFIG.shipping.standard):null,total=servicePrice+premiumPrice-discount+(shippingPrice??0);
+ return {customerEmail,contactOK,f,s,base,premium,promo,premiumPrice,date,n,commune,address,nOK,dOK,locOK,calc,unitPrice,foodPrice,basePrice,servicePrice,products,duration,eligible,discount,shippingPrice,total,ready:calc&&dOK&&locOK&&contactOK&&availabilityReady}
+}
+function fmtDate(d){return d?new Date(d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}):'—'}
+
+
+const premiumQuantities=Object.fromEntries(Object.keys(CONFIG.premiumPrices).map(n=>[n,0]));
+function normalizeQuantity(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(999,Math.floor(n))):0}
+function calculatePremium(quantities,promo){return Object.entries(CONFIG.premiumPrices).map(([name,price])=>{const included=promo?1:0,quantity=Math.max(included,normalizeQuantity(quantities[name]));return {name,price,included,quantity,cost:(quantity-included)*price}})}
+function premiumPromo(){const n=Number($('guests').value);return validGuests(n)&&n>CONFIG.premiumThreshold}
+function syncPremium(){
+ const promo=premiumPromo();
+ for(const item of calculatePremium(premiumQuantities,promo)){
+  const row=[...document.querySelectorAll('.premium-choice')].find(e=>e.dataset.premium===item.name);
+  row.classList.toggle('is-selected',item.quantity>0);
+  row.querySelector('output').textContent=String(item.quantity);
+  row.querySelector('[data-step="-1"]').disabled=item.quantity<=item.included;
+  row.querySelector('[data-step="1"]').disabled=item.quantity>=999;
+  row.querySelector('small').textContent=promo?'1 porción incluida · '+clp(item.price)+' c/u extra':clp(item.price)+' por porción';
+ }
+}
+document.querySelectorAll('.premium-controls button').forEach(b=>b.addEventListener('click',()=>{
+ const name=b.closest('.premium-choice').dataset.premium,minimum=premiumPromo()?1:0,current=Math.max(minimum,premiumQuantities[name]);
+ premiumQuantities[name]=Math.max(minimum,Math.min(999,current+Number(b.dataset.step)));
+ render();
+}));
+
+const RESERVE_RULES=[
+ 'Para confirmar la reserva se requiere el abono del 50% del total, previa confirmación de precio y disponibilidad. Si prefieres, puedes abonar el 100% inmediatamente.',
+ 'El 50% restante debe pagarse antes del inicio del evento, ya sea el mismo día (antes de comenzar) o con anticipación.',
+ 'Cancelación el mismo día: no se reembolsa el monto abonado para la reserva.',
+ 'Cancelación durante la misma semana, antes del evento: devolución del 20% del monto abonado para la reserva.'
+];
+let payMode='half',quoteRef='',quoteRefSignature='',quoteBusy=false;
+function quotePayload(q){return {email:q.customerEmail,date:q.date,commune:q.commune,address:q.address,guests:q.n,mode:menuMode(q.f),base:q.base,premium:Object.fromEntries(calculatePremium(premiumQuantities,q.promo).map(x=>[x.name,x.quantity])),total:q.total}}
+function currentRef(q){return quoteRefSignature===JSON.stringify(quotePayload(q))?quoteRef:''}
+async function registerQuote(q){
+ if(CONFIG.demo)return true;
+ if(quoteBusy)return false;
+ const payload=quotePayload(q),sig=JSON.stringify(payload);
+ if(quoteRef&&quoteRefSignature===sig)return true;
+ quoteBusy=true;$('calculate').disabled=true;
+ try{
+  let cached=null;try{cached=JSON.parse(sessionStorage.getItem('sf-quote-request')||'null')}catch{}
+  const key=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sig))),x=>x.toString(16).padStart(2,'0')).join('');const id=cached?.key===key?cached.id:crypto.randomUUID();try{sessionStorage.setItem('sf-quote-request',JSON.stringify({id,key}))}catch{}
+  const r=await fetch('/.netlify/functions/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...payload}),signal:AbortSignal.timeout(15000)}),d=await r.json();
+  if(!r.ok){if(r.status===409)try{sessionStorage.removeItem('sf-quote-request')}catch{}throw Error(d.error||'No pudimos guardar la cotización.')}
+  if(d.id!==id||d.total!==q.total)throw Error('Respuesta de cotización inválida.');
+  quoteRef=id;quoteRefSignature=sig;render();return true;
+ }catch(e){const msg=e.message||'No pudimos registrar la cotización.';$('form-feedback').textContent=msg;$('message').textContent=msg;return false}finally{quoteBusy=false;$('calculate').disabled=false}
+}
+
+const TRANSFER_DETAILS="Diego Marín Garcés\nRUT: 224088299\nMercado Pago\nCuenta Vista\nNúmero de cuenta: 1078255552\ndiegomaringar1@gmail.com";
+function receiptData(q){
+ const deposit=Math.round(q.total/2),balance=q.total-deposit,full=payMode==='full';
+ return {deposit,balance,full,transfer:full?q.total:deposit,due:full?0:balance,preDiscount:q.servicePrice+q.premiumPrice,menu:q.nOK?q.products.map(productLabel):q.f,base:q.base.map(x=>x+' × 1'),premium:q.premium,shipping:q.shippingPrice===null?'Por calcular':q.shippingPrice===0?'Gratis · '+clp(0):clp(q.shippingPrice)};
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function receiptMarkup(q){
+ const d=receiptData(q),e=escapeHtml,block=(label,value)=>'<p class="receipt-block"><b>'+e(label)+'</b>'+e(value)+'</p>',row=(label,value)=>'<div class="receipt-row"><span>'+e(label)+'</span><strong>'+e(value)+'</strong></div>',section=(title,body,extra='')=>'<section class="receipt-section '+extra+'"><h4>'+e(title)+'</h4>'+body+'</section>';
+ return (currentRef(q)?section('Referencia de cotización',block('Código',currentRef(q))):'')+section('Datos del cliente',block('Correo electrónico',q.customerEmail||'—'))+section('Datos del evento',row('Fecha',q.dOK?fmtDate(q.date):'—')+row('Horario','Por coordinar')+row('Duración estimada',durationLabel(q.duration))+row('Invitados',q.nOK?q.n:'—')+block('Comuna',q.commune||'—')+block('Calle y número',q.address||'—'))
+ +section('Menú y salsas',block('Menú',d.menu.join('\n')||'—')+block('Salsas base incluidas',d.base.join('\n')||'Ninguna')+block('Salsas especiales',d.premium.join('\n')||'Ninguna'))
+ +section('Resumen de valores',row('Precio sin descuentos (servicio)',q.calc?clp(d.preDiscount):'—')+row('Descuento',q.dOK&&q.calc?(q.discount?'−'+clp(q.discount):clp(0)):'—')+row('Costo de traslado',d.shipping)+'<div class="receipt-total"><span>Total referencial'+(q.shippingPrice===null?' parcial':'')+'</span><strong>'+e(q.calc?clp(q.total):'—')+'</strong></div>')
+ +(q.ready?section('Reserva y pago','<div class="receipt-pay-option"><label><input type="radio" name="payment-mode" value="half" '+(!d.full?'checked':'')+'> Abonar 50% para reservar</label><label><input type="radio" name="payment-mode" value="full" '+(d.full?'checked':'')+'> Abonar 100% ahora</label><button type="button" id="copy-transfer" class="transfer-copy"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar datos de transferencia</button><p id="transfer-status" role="status" aria-live="polite" hidden></p><textarea id="transfer-manual" aria-label="Datos de transferencia para copiar manualmente" rows="6" readonly hidden></textarea></div><div class="receipt-deposit"><span>Monto a transferir · '+(d.full?'100%':'50%')+'</span><strong>'+e(clp(d.transfer))+'</strong><p>Previa confirmación de precio, disponibilidad y horario.</p></div>'+row('Saldo antes del inicio del evento',clp(d.due))+row('Alternativa: pago total inmediato',clp(q.total))):section('Reserva y pago','<p class="receipt-small">Completa los datos de tu evento para ver el total.</p>'))
+ +section('Condiciones de reserva',RESERVE_RULES.map(t=>'<p>'+e(t)+'</p>').join('')+'<p>La cotización es referencial y no confirma una reserva. El horario y las condiciones de instalación se coordinan con Santo Frito. La duración es aproximada.</p>','receipt-conditions');
+}
+function render(persist=true){
+ $('customer-email').setCustomValidity(!$('customer-email').value||validContactEmail($('customer-email').value)?'':'Ingresa un correo electrónico válido.');syncPremium();document.querySelectorAll(".choice").forEach(l=>l.classList.toggle("is-selected",l.querySelector("input").checked));const q=getQuote();updateStage1(q);if(persist!==false)saveDraft();
+ if(quotePhase==='details')$('receipt-content').innerHTML=receiptMarkup(q);
+ $('menu-quantity-note').textContent=q.nOK?'Tu pedido: '+q.products.map(productLabel).join(' · '):'';$('minus').disabled=q.nOK&&q.n===CONFIG.minGuests;$('plus').disabled=q.nOK&&q.n===CONFIG.maxGuests;
+ $('date-note').textContent=!CONFIG.weekdayDiscount?'Disponibilidad por confirmar.':q.eligible?'Tu evento tiene un '+discountText()+' de descuento de lunes a jueves.':q.dOK?'Sin descuento de lunes a jueves. Disponibilidad por confirmar.':''+discountText()+' de descuento para eventos de lunes a jueves. Disponibilidad por confirmar.';
+
+ $('copy').disabled=!q.ready;$('download-receipt').disabled=!q.ready;$('share-receipt').disabled=!q.ready;
+ $('share-receipt').hidden=!(typeof navigator.share==='function'&&typeof navigator.canShare==='function');
+ $('send').setAttribute('aria-disabled',String(!q.ready));if(q.ready)$('send').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(quoteText());else $('send').removeAttribute('href');
+ $('message').textContent=!q.ready?'Completa los datos del evento.':CONFIG.demo?'Cotización referencial. Confirma precio y disponibilidad por WhatsApp.':'';
+ document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('active',Number(b.dataset.n)===q.n));updateExperience(q);
+}
+function quoteText(){
+ const q=getQuote(),d=receiptData(q);
+ return [CONFIG.demo?'SIMULACIÓN — COTIZACIÓN SANTO FRITO':'COTIZACIÓN SANTO FRITO',...(currentRef(q)?['Referencia: '+currentRef(q)]:[]),'','*DATOS DEL CLIENTE*','Correo electrónico: '+q.customerEmail,'','*DATOS DEL EVENTO*','Fecha: '+fmtDate(q.date),'Horario: por coordinar','Duración estimada del servicio: '+durationLabel(q.duration),'Invitados: '+q.n,'Comuna: '+q.commune,'Calle y número: '+q.address,'','*MENÚ Y SALSAS*','Menú: '+d.menu.join(', '),'Salsas base incluidas: '+(d.base.join(', ')||'Ninguna'),'Salsas especiales: '+(d.premium.join(', ')||'Ninguna'),'','*RESUMEN DE VALORES*','Precio sin descuentos (servicio): '+clp(d.preDiscount),'Descuento: '+clp(q.discount),'Costo de traslado: '+d.shipping,'*TOTAL REFERENCIAL: '+clp(q.total)+'*','','*RESERVA Y PAGO*','Opción de pago: '+(d.full?'100% inmediato':'50% inicial'),'Monto a transferir: '+clp(d.transfer),'Saldo antes del inicio del evento: '+clp(d.due),'Alternativa: pago total inmediato '+clp(q.total),'',...RESERVE_RULES,'Disponibilidad y precio final por confirmar. Horario e instalación por coordinar. La duración es aproximada.'].join('\n');
+}
+$('receipt-content').addEventListener('change',e=>{if(e.target.name==='payment-mode'){payMode=e.target.value==='full'?'full':'half';render();$('receipt-content').querySelector('input[name="payment-mode"]:checked')?.focus({preventScroll:true})}});
+
+$('receipt-content').addEventListener('click',async e=>{
+ const button=e.target.closest('#copy-transfer');
+ if(!button||!getQuote().ready||button.disabled)return;
+ button.disabled=true;
+ let copied=false;
+ try{if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){await navigator.clipboard.writeText(TRANSFER_DETAILS);copied=true}}catch{}
+ if(!copied){
+  const t=document.createElement('textarea');t.value=TRANSFER_DETAILS;t.style.position='fixed';t.style.left='0';t.style.top='0';t.style.opacity='0';t.setAttribute('readonly','');document.body.append(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);try{copied=document.execCommand('copy')}catch{}t.remove();
+ }
+ const status=$('transfer-status'),manual=$('transfer-manual');
+ if(!button.isConnected)return;
+ button.disabled=false;
+ status.hidden=false;
+ status.textContent=copied?'¡Datos de transferencia copiados!':'No se pudo copiar automáticamente. Copia los datos del campo siguiente.';
+ if(copied){manual.hidden=true;button.focus({preventScroll:true})}
+ else{manual.hidden=false;manual.value=TRANSFER_DETAILS;manual.focus();manual.select();manual.setSelectionRange(0,manual.value.length)}
+});
+/* Produce a self-contained PNG from the same data, without external services. */
+async function createReceiptBlob(){
+ const q=getQuote();if(!q.ready)throw Error('Completa la cotización.');
+ const d=receiptData(q),logo=$('receipt-logo');if(!logo.complete)await logo.decode();if(!logo.naturalWidth)throw Error('No se pudo cargar el logo.');
+ const width=900,pad=54,bodyW=width-pad*2,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let y=0;const jobs=[];
+ function text(t,size=24,weight=400,color='#172743',x=pad,max=bodyW){
+  const font=weight+' '+size+'px Arial, sans-serif';ctx.font=font;
+  const lines=[];for(const para of String(t).split('\n')){let line='';for(const word of para.split(/\s+/)){const test=line?line+' '+word:word;if(ctx.measureText(test).width<=max){line=test;continue}if(line){lines.push(line);line=''}let part='';for(const ch of word){if(part&&ctx.measureText(part+ch).width>max){lines.push(part);part=ch}else part+=ch}line=part}lines.push(line)}
+  const h=Math.ceil(size*1.38);for(const line of lines){const at=y;jobs.push(()=>{ctx.font=font;ctx.fillStyle=color;ctx.textBaseline='top';ctx.fillText(line,x,at)});y+=h}return lines.length*h;
+ }
+ function gap(n=12){y+=n}
+ function rule(){gap(16);const at=y;jobs.push(()=>{ctx.fillStyle='#e1ded5';ctx.fillRect(pad,at,bodyW,2)});gap(18)}
+ function title(t){text(t,20,700,'#536177');gap(8)}
+ function pair(label,value){text(label,20,600,'#536177');text(value,27,600);gap(8)}
+ function panel(label,amount,dark){const top=y;const idx=jobs.length;jobs.push(()=>{ctx.fillStyle=dark?'#172743':'#edf1f7';ctx.fillRect(pad,top,bodyW,144)});gap(17);text(label,23,600,dark?'#ffffff':'#536177',pad+22,bodyW-44);text(amount,53,700,dark?'#ffffff':'#172743',pad+22,bodyW-44);y=Math.max(y,top+144);gap(16)}
+ y=30;jobs.push(()=>{ctx.fillStyle='#f8f2e7';ctx.fillRect(0,0,width,300);const iw=176,ih=iw*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,(width-iw)/2,22,iw,ih)});
+ y=190;text('COTIZACIÓN REFERENCIAL',35,700,'#172743',pad);text('Santo Frito · Resumen de tu evento',24,400,'#536177');y=320;
+ if(currentRef(q))pair('Referencia',currentRef(q));title('DATOS DEL CLIENTE');pair('Correo electrónico',q.customerEmail);rule();
+ title('DATOS DEL EVENTO');pair('Fecha',fmtDate(q.date));pair('Horario','Por coordinar');pair('Duración estimada',durationLabel(q.duration));pair('Invitados',String(q.n));pair('Comuna',q.commune);pair('Calle y número',q.address);rule();
+ title('MENÚ Y SALSAS');pair('Menú',d.menu.join('\n'));pair('Salsas base incluidas',d.base.join('\n')||'Ninguna');pair('Salsas especiales',d.premium.join('\n')||'Ninguna');rule();
+ title('RESUMEN DE VALORES');pair('Precio sin descuentos (servicio)',clp(d.preDiscount));pair('Descuento',q.discount?'−'+clp(q.discount):clp(0));pair('Costo de traslado',d.shipping);panel('TOTAL REFERENCIAL',clp(q.total),false);
+ title('RESERVA Y PAGO');panel('MONTO A TRANSFERIR · '+(d.full?'100%':'50%'),clp(d.transfer),true);pair('Saldo antes del inicio del evento',clp(d.due));pair('Alternativa: pago total inmediato',clp(q.total));rule();
+ title('CONDICIONES DE RESERVA');for(const t of RESERVE_RULES){text(t,21,400,'#36455a');gap(10)}text('Cotización referencial. Precio y disponibilidad por confirmar. Horario e instalación por coordinar. Duración aproximada.',21,600,'#36455a');gap(24);
+ canvas.width=width;canvas.height=Math.ceil(y+pad);ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,width,canvas.height);for(const job of jobs)job();
+ return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('No fue posible generar la imagen.')),'image/png'));
+}
+let imageBusy=false;
+async function saveReceipt(share=false){
+ if(imageBusy||!getQuote().ready)return;imageBusy=true;
+ try{const blob=await createReceiptBlob(),file=new File([blob],'cotizacion-santo-frito.png',{type:'image/png'});if(share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Cotización Santo Frito'});$('message').textContent='Imagen compartida.'}else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('message').textContent='Imagen preparada. Puedes adjuntarla al mensaje de WhatsApp.'}}catch(e){if(e.name!=='AbortError')$('message').textContent='No se pudo compartir la imagen. Intenta guardarla o usa la cotización por WhatsApp.'}finally{imageBusy=false}
+}
+$('download-receipt').addEventListener('click',()=>saveReceipt(false));$('share-receipt').addEventListener('click',()=>saveReceipt(true));
+$('quote').addEventListener('input',render);$('quote').addEventListener('change',render);let calculating=false;async function calculate(){
+ if(calculating)return;calculating=true;$('calculate').disabled=true;try{
+ await refreshAvailability();render(false);const q=getQuote(),missing=[];
+ if(!availabilityReady)missing.push('disponibilidad del calendario');
+ if(!q.nOK)missing.push('cantidad de invitados');
+ if(!q.dOK)missing.push('fecha disponible');
+ if(!q.commune)missing.push('comuna');
+ if(!q.address)missing.push('dirección');
+ if(!q.contactOK)missing.push('correo válido');
+ if(missing.length){$('form-feedback').textContent='Completa: '+missing.join(', ')+'.';$('form-feedback').scrollIntoView({block:'nearest'});return}
+ if(!await registerQuote(q))return;
+ $('form-feedback').textContent='';setQuotePhase('details');render(false);$('summary').scrollIntoView({block:'start',behavior:'auto'});$('summary').focus({preventScroll:true});
+ }finally{calculating=false;$('calculate').disabled=false}
+}
+$('calculate').addEventListener('click',calculate);
+$('quote').addEventListener('submit',e=>{e.preventDefault();if(quotePhase==='event')calculate();else render(false);});
+$('copy').onclick=async()=>{if(!getQuote().ready)return;try{await navigator.clipboard.writeText(quoteText());$('message').textContent='Cotización copiada.'}catch{const t=document.createElement('textarea');t.value=quoteText();document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('message').textContent=ok?'Cotización copiada.':'No se pudo copiar automáticamente.'}};
+const DRAFT_KEY='santofrito:express:v3';
+const DRAFT_TTL=7*24*60*60*1000;
+const DRAFT_FIELDS=['date','guests','commune'];
+let canSaveDraft=true;
+function saveDraft(){
+ if(!canSaveDraft)return;
+ try{
+  const fields=Object.fromEntries(DRAFT_FIELDS.map(id=>[id,$(id).value]));
+  const draft={fields,food:selected('food'),sauce:selected('sauce'),premiumQuantities:{...premiumQuantities},payMode,savedAt:Date.now()};
+  localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));
+
+ }catch(e){canSaveDraft=false}
+}
+function restoreDraft(){
+ try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(!raw)return false;
+  const d=JSON.parse(raw);
+  if(!d||!Number.isFinite(d.savedAt)||Date.now()-d.savedAt>DRAFT_TTL||!d.fields){localStorage.removeItem(DRAFT_KEY);return false}
+  for(const id of DRAFT_FIELDS){
+   const v=d.fields[id];
+   if(typeof v==='string')$(id).value=id==='date'&&v<todayISO?'':id==='guests'?(v===''?'':String(Math.min(CONFIG.maxGuests,Math.max(CONFIG.minGuests,Math.round(Number(v)||CONFIG.minGuests))))):v;
+  }
+  payMode=d.payMode==='full'?'full':'half';
+  const mode=menuMode(Array.isArray(d.food)?d.food:[]);
+  const savedMenu=document.querySelector('input[name="menu"][value="'+mode+'"]');if(savedMenu)savedMenu.checked=true;
+  const savedSauces=Array.isArray(d.sauce)?d.sauce:[];
+  document.querySelectorAll('input[name="sauce"]').forEach(e=>{e.checked=savedSauces.includes(e.value)});
+  for(const name of Object.keys(premiumQuantities)){premiumQuantities[name]=normalizeQuantity(d.premiumQuantities?.[name]??(Array.isArray(d.premium)&&d.premium.includes(name)?1:0))}
+  return true;
+ }catch(e){canSaveDraft=false;return false}
+}
+$('clear-draft').addEventListener('click',()=>{
+ if(!confirm('¿Quieres borrar este pedido y comenzar una nueva cotización?'))return;
+ try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
+ $('quote').reset();quoteRef='';quoteRefSignature='';try{sessionStorage.removeItem('sf-quote-request')}catch{}document.querySelector('.benefit-panel').open=false;payMode='half';for(const name of Object.keys(premiumQuantities))premiumQuantities[name]=0;
+ $('form-feedback').textContent='';
+ resetFeedback();resetCelebration();setQuotePhase('express');render(false);
+});
+function copyForWhatsApp(){
+ const message=quoteText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  try{navigator.clipboard.writeText(message).then(()=>{$('message').textContent='Cotización copiada. Confirma el envío en WhatsApp.'}).catch(()=>{});return}catch(e){}
+ }
+ try{const t=document.createElement('textarea');t.value=message;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();document.execCommand('copy');t.remove()}catch(e){}
+}
+$('send').addEventListener('click',async e=>{
+ e.preventDefault();
+ if(!getQuote().ready)return;
+ const before=getQuote(),beforeSignature=JSON.stringify([before.total,before.duration,before.premium,before.discount,before.shippingPrice]);
+ $('message').textContent='Verificando disponibilidad…';
+ await refreshAvailability();
+ if(!getQuote().ready){$('message').textContent=availabilityReady?'La fecha seleccionada ya no está disponible. Elige otra fecha.':'No pudimos verificar el calendario. Inténtalo nuevamente.';return}
+ const after=getQuote();if(beforeSignature!==JSON.stringify([after.total,after.duration,after.premium,after.discount,after.shippingPrice])){$('message').textContent='Los valores o la duración se actualizaron. Revisa el resumen y vuelve a enviar.';return}
+ if(!await registerQuote(after))return;copyForWhatsApp();window.top.location.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(quoteText());
+});
+
+/* Calendar and customer guidance. No date is represented as a confirmed reservation. */
+const availabilityConfig=window.SANTO_FRITO_AVAILABILITY||{};
+const blockedDates=new Set((Array.isArray(availabilityConfig.blockedDates)?availabilityConfig.blockedDates:[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
+let availabilityReady=false,availabilityLoading=false,availabilityTask=null;
+async function refreshAvailability(){
+ if(availabilityTask)return availabilityTask;
+ availabilityLoading=true;render(false);
+ availabilityTask=(async()=>{
+  try{const res=await fetch('/.netlify/functions/availability',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+   if(!res.ok)throw Error('Calendario no disponible');
+   const data=await res.json();if(!Array.isArray(data.blockedDates)||!data.blockedDates.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)))throw Error('Respuesta inválida');
+   if(data.commercial){const c=data.commercial;CONFIG.menuPrices=c.menuPrices;CONFIG.production=c.production;CONFIG.weekdayDiscount=c.weekdayDiscount;CONFIG.premiumPrices=c.premiumPrices;CONFIG.premiumThreshold=c.premiumThreshold;Object.assign(CONFIG.shipping,c.shipping)}
+   blockedDates.clear();for(const d of data.blockedDates)blockedDates.add(d);availabilityReady=true;updateCommercialCopy();
+  }catch{availabilityReady=false}
+  finally{availabilityLoading=false;availabilityTask=null;calKey='';render(false)}
+  return availabilityReady;
+ })();
+ return availabilityTask;
+}
+function dateConflict(date){return blockedDates.has(date)}
+function monthIndex(date){const [y,m]=date.split('-').map(Number);return y*12+m-1}
+function monthParts(index){return [Math.floor(index/12),index%12+1]}
+function calendarISO(y,m,d){return String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function calendarDiscount(date){const d=new Date(date+'T12:00:00Z').getUTCDay();return CONFIG.weekdayDiscount>0&&d>=1&&d<=4}
+let calIndex=monthIndex(todayISO),lastCalDate=null,calKey='';
+const monthName=new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'});
+function paintCalendar(force=false){
+ const selected=$('date').value;
+ if(selected!==lastCalDate){calIndex=selected?Math.max(monthIndex(todayISO),monthIndex(selected)):monthIndex(todayISO);lastCalDate=selected}
+ const key=calIndex+'|'+selected;
+ if(!force&&key===calKey)return;
+ calKey=key;
+ const [y,m]=monthParts(calIndex),first=new Date(Date.UTC(y,m-1,1)),offset=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(y,m,0)).getUTCDate();
+ $('cal-month').textContent=monthName.format(first);$('cal-prev').disabled=calIndex<=monthIndex(todayISO);$('cal-next').disabled=calIndex>=monthIndex('9999-12-01');
+ const root=$('cal-days');root.replaceChildren();
+ for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');root.append(blank)}
+ for(let d=1;d<=days;d++){
+  const date=calendarISO(y,m,d),blocked=blockedDates.has(date),past=date<todayISO,discount=calendarDiscount(date),button=document.createElement('button');
+  button.type='button';button.className='cal-day';button.textContent=String(d);button.dataset.date=date;button.disabled=past||blocked;
+  button.classList.toggle('discount-day',discount&&!past&&!blocked);button.classList.toggle('blocked-day',blocked);button.classList.toggle('selected-day',selected===date);
+  button.setAttribute('aria-pressed',String(selected===date));
+  button.setAttribute('aria-label',fmtDate(date)+(past?', fecha pasada':blocked?', no disponible':discount?', '+discountText()+' de descuento, disponibilidad por confirmar':', disponibilidad por confirmar'));
+  button.addEventListener('click',()=>{$('date').value=date;paintCalendar(true);render();root.querySelector('[data-date="'+date+'"]')?.focus({preventScroll:true})});
+  root.append(button);
+ }
+ $('cal-status').textContent=!availabilityReady?(availabilityLoading?'Consultando disponibilidad actualizada…':'No pudimos consultar el calendario. Reintenta antes de enviar la cotización.'):blockedDates.size?'Los días tachados no están disponibles. Los demás se confirman con Santo Frito.':'Disponibilidad por confirmar.';
+}
+$('cal-prev').addEventListener('click',()=>{if(calIndex>monthIndex(todayISO)){calIndex--;paintCalendar(true)}});
+$('cal-next').addEventListener('click',()=>{if(calIndex<monthIndex('9999-12-01')){calIndex++;paintCalendar(true)}});
+function discountText(){return new Intl.NumberFormat('es-CL',{maximumFractionDigits:2}).format(CONFIG.weekdayDiscount*100)+'%'}
+function updateCommercialCopy(){
+ $('promo-discount').textContent=CONFIG.weekdayDiscount?discountText()+' de descuento':'Tarifa regular';
+ $('promo-discount').parentElement.hidden=!CONFIG.weekdayDiscount;
+ $('promo-threshold').textContent='Más de '+CONFIG.premiumThreshold+' personas';
+ $('promo-threshold').parentElement.hidden=CONFIG.premiumThreshold>=CONFIG.maxGuests;
+ $('premium-note').textContent='Precio por porción.'+(CONFIG.premiumThreshold<CONFIG.maxGuests?' Para más de '+CONFIG.premiumThreshold+' invitados, la primera porción de cada salsa está incluida.':'');
+ $('calendar-discount-label').textContent=discountText()+' de descuento';$('calendar-discount-label').parentElement.hidden=!CONFIG.weekdayDiscount;
+}
+function updateBenefits(q){
+ const threshold=CONFIG.premiumThreshold+1,n=q.nOK?q.n:0,remaining=Math.max(0,threshold-n);
+ $('benefit-count').textContent=q.promo?'Beneficios activos':n+' de '+threshold+' invitados';
+ $('benefit-bar').style.width=(Math.min(1,n/threshold)*100)+'%';
+ $('benefit-progress').setAttribute('aria-valuemax',String(threshold));
+ $('benefit-progress').setAttribute('aria-valuenow',String(Math.min(n,threshold)));
+ $('benefit-progress').closest('.benefit-panel').classList.toggle('unlocked',q.promo);
+ $('benefit-message').textContent=q.promo?'¡Tu evento tiene traslado gratis y salsas especiales incluidas!':!q.nOK?'Indica una cantidad válida de invitados.':'Si tu evento crece, te faltan '+remaining+' '+(remaining===1?'invitado':'invitados')+' para acceder a estos beneficios.';
+ $('benefit-date').hidden=!CONFIG.weekdayDiscount;$('benefit-progress').closest('.benefit-panel').hidden=CONFIG.premiumThreshold>=CONFIG.maxGuests;
+ $('benefit-date').textContent=q.eligible?'Tu fecha tiene un '+discountText()+' de descuento, compatible con los beneficios.':!q.dOK?'Recuerda: los eventos de lunes a jueves tienen un '+discountText()+' de descuento.':'También puedes obtener un '+discountText()+' de descuento si eliges de lunes a jueves.';
+}
+let quotePhase='express';
+function setQuotePhase(phase,scroll=true){
+ const details=phase==='details',event=phase==='event';
+ quotePhase=details?'details':event?'event':'express';
+ $('express-stage').hidden=details||event;
+ $('event-stage').hidden=!event;
+ $('details-stage').hidden=!details;
+ $('summary').hidden=!details;
+ $('quote-layout').classList.add('express-layout');
+ $('quote-phase-heading').textContent=details?'Tu cotización':event?'Completa tu cotización':'Cotización express';
+ $('quote-phase-description').textContent=details?'':event?'':'Elige tu menú y la cantidad de personas.';
+ if(scroll){$('quote-intro').scrollIntoView({behavior:'auto',block:'start'});$('quote-phase-heading').focus({preventScroll:true});}
+}
+
+$('express-back').addEventListener('click',()=>{setQuotePhase('event');render(false)});
+$('event-back').addEventListener('click',()=>{setQuotePhase('express');render(false)});
+$('senior-help-toggle').addEventListener('click',()=>{const button=$('senior-help-toggle'),options=$('senior-help-options'),expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));options.hidden=expanded;});
+function updateExperience(q){
+ paintCalendar();updateBenefits(q);$('calendar-retry').hidden=availabilityReady||availabilityLoading;
+ const conflict=dateConflict(q.date);
+ $('date-note').classList.toggle('date-blocked',conflict);
+ $('date').setCustomValidity(conflict?'La fecha está bloqueada.':'');
+ if(conflict)$('date-note').textContent='La fecha elegida no está disponible. Selecciona otra fecha.';
+ else if(q.eligible)$('date-note').textContent=''+discountText()+' de descuento aplicado.';
+}
+
+const FEEDBACK_REASONS=['not_interested','price','browsing','other'];
+const MENU_LABELS={fries:'Papas fritas',nuggets:'Papas fritas + nuggets',rings:'Papas fritas + aros de cebolla',both:'Papas fritas + nuggets + aros de cebolla'};
+let feedbackSignature='',feedbackId=null,feedbackBusy=false,feedbackDone=false;
+function resetFeedback(){
+ feedbackSignature='';feedbackId=null;feedbackDone=false;
+ $('stage1-feedback').hidden=true;
+ document.querySelectorAll('input[name="feedback-reason"]').forEach(e=>{e.checked=false});
+ $('feedback-comment').value='';$('feedback-other-wrap').hidden=true;$('feedback-status').textContent='';
+ document.querySelectorAll('input[name="feedback-reason"]').forEach(e=>e.disabled=false);$('feedback-comment').disabled=false;$('send-feedback').disabled=true;$('decision-no').disabled=false;$('feedback-skip').disabled=false;
+}
+function updateStage1(q){
+ const ready=q.nOK&&availabilityReady;$('pricing-status').hidden=availabilityReady;$('pricing-status-text').textContent=availabilityLoading?'Consultando precios…':'No pudimos consultar los precios.';$('pricing-retry').hidden=availabilityLoading;
+ $('stage1-result').hidden=!ready;
+ if(!ready)return;
+ const mode=menuMode(q.f),sig=mode+'|'+q.n+'|'+q.foodPrice;
+ if(feedbackSignature&&sig!==feedbackSignature&&!feedbackBusy)resetFeedback();
+ feedbackSignature=sig;
+ $('stage1-total').textContent=clp(q.foodPrice);
+ $('stage1-meta').textContent=MENU_LABELS[mode]+' · '+q.n+' personas';
+ $('stage1-weekday').hidden=!CONFIG.weekdayDiscount;
+ $('stage1-weekday').textContent=discountText()+' de lunes a jueves (ahorro de '+clp(Math.round(q.foodPrice*CONFIG.weekdayDiscount))+').';
+ $('stage1-threshold').hidden=CONFIG.premiumThreshold>=CONFIG.maxGuests;
+ $('stage1-threshold').textContent='Más de '+CONFIG.premiumThreshold+' invitados: traslado gratis y salsas especiales incluidas.'+(q.promo?' Beneficio aplicable.':'');
+}
+function feedbackReason(){return document.querySelector('input[name="feedback-reason"]:checked')?.value||''}
+function syncFeedback(){
+ const reason=feedbackReason(),other=reason==='other';
+ $('feedback-other-wrap').hidden=!other;
+ $('send-feedback').disabled=feedbackBusy||feedbackDone||!FEEDBACK_REASONS.includes(reason)||(other&&!$('feedback-comment').value.trim());
+}
+let transitionTimer=null;
+function resetCelebration(){
+ if(transitionTimer!==null){clearTimeout(transitionTimer);transitionTimer=null}
+ $('decision-block').classList.remove('celebrating');$('decision-text').textContent='¿Deseas continuar con tu cotización?';$('decision-actions').hidden=false;
+ $('decision-yes').disabled=false;$('decision-no').disabled=false;
+}
+$('decision-yes').addEventListener('click',()=>{
+ if(!getQuote().nOK||transitionTimer!==null)return;
+ $('stage1-feedback').hidden=true;
+ $('decision-actions').hidden=true;
+ $('decision-text').textContent='¡Excelente elección! Avancemos con tu evento.';
+ $('decision-block').classList.add('celebrating');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ transitionTimer=setTimeout(()=>{transitionTimer=null;setQuotePhase('event');render(false);$('event-stage').classList.add('stage-enter');resetCelebration()},reduced?500:1450);
+});
+$('event-stage').addEventListener('animationend',()=>{$('event-stage').classList.remove('stage-enter')});
+
+$('decision-no').addEventListener('click',()=>{$('stage1-feedback').hidden=false;syncFeedback();$('feedback-title').scrollIntoView({block:'nearest',behavior:'smooth'})});
+document.querySelectorAll('input[name="feedback-reason"]').forEach(el=>el.addEventListener('change',()=>{if(!feedbackBusy){feedbackId=null;syncFeedback()}}));
+$('feedback-comment').addEventListener('input',()=>{if(!feedbackBusy){feedbackId=null;syncFeedback()}});
+$('feedback-skip').addEventListener('click',()=>{$('stage1-feedback').hidden=true;});
+async function submitAbandonment(payload){
+ const response=await fetch('/.netlify/functions/quote-feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+ const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||'No se pudo enviar el comentario.');
+}
+$('send-feedback').addEventListener('click',async()=>{
+ if(feedbackBusy||feedbackDone)return;
+ const q=getQuote(),reason=feedbackReason(),comment=reason==='other'?$('feedback-comment').value.trim():'';
+ if(!q.nOK||!FEEDBACK_REASONS.includes(reason)||(reason==='other'&&!comment))return;
+ feedbackBusy=true;feedbackId=feedbackId||crypto.randomUUID();
+ const payload={id:feedbackId,mode:menuMode(q.f),guests:q.n,referencePrice:q.foodPrice,reason,comment};
+ $('feedback-status').textContent='Enviando comentario…';syncFeedback();$('feedback-skip').disabled=true;
+ try{await submitAbandonment(payload);feedbackDone=true;$('feedback-status').textContent='¡Muchas gracias por tu opinión! Nos ayuda a mejorar.';document.querySelectorAll('input[name="feedback-reason"]').forEach(e=>e.disabled=true);$('feedback-comment').disabled=true;}
+ catch(e){$('feedback-status').textContent='No se pudo enviar. Puedes reintentar o salir sin comentar.';}
+ finally{feedbackBusy=false;$('feedback-skip').disabled=false;syncFeedback();}
+});
+
+const restored=restoreDraft();paintCalendar(true);render(false);
+$('calendar-retry').addEventListener('click',refreshAvailability);$('pricing-retry').addEventListener('click',refreshAvailability);
+window.addEventListener('focus',()=>{if(document.visibilityState==='visible')refreshAvailability()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshAvailability()});
+refreshAvailability();
+</script></body></html>
