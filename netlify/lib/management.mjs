@@ -3,7 +3,7 @@ import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 const LEGACY_DEFAULTS={"version":1,"commercial":{"menuPrices":{"fries":{"base":95000,"first":1500,"second":850},"nuggets":{"base":115000,"first":2000,"second":1350},"rings":{"base":97500,"first":1540,"second":875},"both":{"base":120000,"first":2100,"second":1450}},"production":{"fryers":3,"friesPerHour":20,"nuggetsPerHour":45,"ringsPerHour":40,"bufferPercent":15},"weekdayDiscount":0.1,"premiumPrices":{"BBQ":1000,"Salsa tártara":1500,"Salsa Big Mac":2000},"premiumThreshold":100,"shipping":{"preferred":5000,"standard":7500}},"inventory":[{"id":"gas","name":"Gas","unit":"kg","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"oil","name":"Aceite","unit":"L","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"fries","name":"Papas fritas","unit":"kg","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"nuggets","name":"Nuggets","unit":"kg","basis":"nuggets","rate":null,"stock":null,"min":null,"cost":null},{"id":"rings","name":"Aros de cebolla","unit":"kg","basis":"rings","rate":0.06,"stock":null,"min":null,"cost":null},{"id":"cones","name":"Conos","unit":"un.","basis":"cones","rate":1,"stock":null,"min":null,"cost":null},{"id":"paper","name":"Papel antigrasa","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"ketchup","name":"Ketchup","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mayo","name":"Mayonesa","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mustard","name":"Mostaza","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"saucecontainers","name":"Envases salsas","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"napkins","name":"Servilletas","unit":"un.","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"stickers","name":"Stickers","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"shirts","name":"Poleras","unit":"un.","basis":"event","rate":0,"stock":null,"min":null,"cost":null},{"id":"gloves","name":"Guantes","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"kraft","name":"Envases kraft","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null}],"reservations":[]};
 const V2_DEFAULTS={...structuredClone(LEGACY_DEFAULTS),version:2,inventory:LEGACY_DEFAULTS.inventory.map(i=>({...i,unit:i.id==='gas'?'L':i.unit})),legacyGas:null,preparation:[],performance:[],movements:[]};
-export const DEFAULTS={...structuredClone(V2_DEFAULTS),version:3,stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[]};
+export const DEFAULTS={...structuredClone(V2_DEFAULTS),version:3,stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[]};
 DEFAULTS.commercial.premiumPrices['Salsa cheddar']=3500;
 DEFAULTS.commercial.premiumThreshold=80;
 const premiumKeys=Object.keys(DEFAULTS.commercial.premiumPrices);
@@ -63,8 +63,8 @@ function validV2(w){
 }
 export function migrateWorkbook(w){
  let next;
- if(w?.version===3)next={...w,purchases:w.purchases??[],archivedMovements:w.archivedMovements??[]};
- else {const v=migrateV2(w);next={...v,version:3,reservations:v.reservations.map(r=>({...r,email:'',quoteId:null,receivedAt:null,marketing:false,verified:false})),stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[]};}
+ if(w?.version===3)next={...w,purchases:w.purchases??[],archivedMovements:w.archivedMovements??[],savings:w.savings??[]};
+ else {const v=migrateV2(w);next={...v,version:3,reservations:v.reservations.map(r=>({...r,email:'',quoteId:null,receivedAt:null,marketing:false,verified:false})),stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[]};}
  if(!Object.hasOwn(next.commercial.premiumPrices,'Salsa cheddar')){
   next.commercial={...next.commercial,weekdayDiscount:0.1,premiumThreshold:80,premiumPrices:{...next.commercial.premiumPrices,'Salsa cheddar':3500}};
  }
@@ -73,7 +73,7 @@ export function migrateWorkbook(w){
 }
 export function validWorkbook(w){
  if(!exact(w,Object.keys(DEFAULTS))||w.version!==3||!Array.isArray(w.reservations)||!exact(w.commercial?.premiumPrices,premiumKeys))return false;
- const extras=['stockHistory','lots','suppliers','tasks','employees','assignments','rejectedQuotes','purchases','archivedMovements'];
+ const extras=['stockHistory','lots','suppliers','tasks','employees','assignments','rejectedQuotes','purchases','archivedMovements','savings'];
  if(!extras.every(k=>Array.isArray(w[k])&&w[k].length<=20000))return false;
  const legacy=Object.fromEntries(Object.keys(V2_DEFAULTS).map(k=>[k,w[k]]));legacy.version=2;
  if(!w.reservations.every(r=>r&&exact(r,['id','name','phone','date','start','commune','address','notes','guests','mode','base','premium','total','paid','labor','transport','extra','actualCost','status','duration','discount','email','quoteId','receivedAt','marketing','verified'])&&typeof r.name==='string'&&typeof r.start==='string'&&(r.email===''||emailOK(r.email))&&(r.quoteId===null||uuidOK(r.quoteId))&&(r.receivedAt===null||str(r.receivedAt,40)&&Number.isFinite(Date.parse(r.receivedAt)))&&typeof r.marketing==='boolean'&&typeof r.verified==='boolean'&&(!r.verified||r.paid>=Math.ceil(r.total/2))))return false;
@@ -87,6 +87,8 @@ export function validWorkbook(w){
  const items=new Set(w.inventory.map(i=>i.id)),events=new Set(w.reservations.map(r=>r.id));
  if(!w.inventory.every(i=>!i.supplierId||w.suppliers.some(s=>s.id===i.supplierId)))return false;
  const unique=(arr,fn)=>{const seen=new Set();return arr.every(x=>{if(!x||!str(x.id,64)||!x.id||seen.has(x.id)||!fn(x))return false;seen.add(x.id);return true})};
+ let saved=0;
+ if(!unique(w.savings,x=>exact(x,['id','date','kind','amount'])&&dateOK(x.date)&&['deposit','withdraw'].includes(x.kind)&&num(x.amount,1,100000000,true)&&(saved+=(x.kind==='deposit'?x.amount:-x.amount))>=0))return false;
  return unique(w.stockHistory,x=>exact(x,['id','itemId','at','previous','next','reason'])&&items.has(x.itemId)&&str(x.at,40)&&Number.isFinite(Date.parse(x.at))&&nullable(x.previous,0,100000000)&&nullable(x.next,0,100000000)&&str(x.reason,300))&&
  unique(w.suppliers,x=>(exact(x,['id','name','contact','notes'])||exact(x,['id','name','contact','notes','favorite'])&&typeof x.favorite==='boolean')&&str(x.name,150)&&!!x.name.trim()&&str(x.contact,200)&&str(x.notes,1000))&&
  unique(w.lots,x=>exact(x,['id','itemId','quantity','expiry','supplierId','notes'])&&items.has(x.itemId)&&num(x.quantity,0,100000000)&&dateOK(x.expiry)&&(x.supplierId===''||w.suppliers.some(s=>s.id===x.supplierId))&&str(x.notes,300))&&

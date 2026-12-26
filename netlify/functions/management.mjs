@@ -44,6 +44,9 @@ export default async function handler(req,context){
    if(context?.waitUntil)context.waitUntil(job);else await job;
    return reply({workbook,revision:result.etag,confirmed:r.id,mailConfigured:mailConfigured()});
   }
+  // Administrative pages already open before this release may omit the new savings ledger.
+  // Preserve the server ledger in that case; revision guards still reject stale concurrent edits.
+  if(body?.action==='save'&&body.workbook&&typeof body.workbook==='object'&&!Array.isArray(body.workbook)&&!Object.hasOwn(body.workbook,'savings'))body.workbook.savings=workbook.savings;
   if(body?.action!=='save'||!validWorkbook(body.workbook))return reply({error:'Revisa los datos: cantidades, montos, contacto y fechas. No puede haber dos reservas confirmadas el mismo día.'},400);
   if(body.revision!==revision)return reply({error:'Otra sesión guardó cambios. Descarga tu borrador si lo necesitas y recarga antes de continuar.'},409);
   if(JSON.stringify(workbook)===JSON.stringify(body.workbook))return reply({workbook,revision});
