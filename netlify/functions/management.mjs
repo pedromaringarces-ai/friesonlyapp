@@ -1,4 +1,4 @@
-import { authorized,reply,readWorkbook,validWorkbook,KEY,uuidOK } from '../lib/management.mjs';
+import { authorized,reply,readWorkbook,validWorkbook,KEY,uuidOK,prepareConfirmed,validMovementChanges,recordActivity } from '../lib/management.mjs';
 import { listQuotes,importQuote } from '../lib/quotes.mjs';
 import {listFeedback} from '../lib/quote-feedback.mjs';
 import {archiveReferenceExpenses} from '../lib/reference-archive.mjs';
@@ -36,7 +36,7 @@ export default async function handler(req,context){
    if(body.revision!==revision)return reply({error:'Recarga los cambios antes de confirmar.'},409);
    if(!uuidOK(body.id))return reply({error:'Referencia inválida.'},400);
    const q=await store.get('quote-'+body.id,{type:'json'}),cal=await store.get('calendar-v1',{type:'json'});
-   let r;try{r=importQuote(workbook,q,body.total,body.paid,cal?.blockedDates||[],{name:body.name,start:body.start})}catch(e){return reply({error:e.message},409)}
+   const previous=structuredClone(workbook);let r;try{r=importQuote(workbook,q,body.total,body.paid,cal?.blockedDates||[],{name:body.name,start:body.start});recordActivity(previous,workbook)}catch(e){return reply({error:e.message},409)}
    if(!validWorkbook(workbook))return reply({error:'El pedido no se pudo validar.'},400);
    const result=await store.setJSON(KEY,workbook,revision===null?{onlyIfNew:true}:{onlyIfMatch:revision});
    if(!result.modified)return reply({error:'Otra sesión guardó cambios. Recarga.'},409);
@@ -48,8 +48,15 @@ export default async function handler(req,context){
   // Preserve the server ledger in that case; revision guards still reject stale concurrent edits.
   if(body?.action==='save'&&body.workbook&&typeof body.workbook==='object'&&!Array.isArray(body.workbook)&&!Object.hasOwn(body.workbook,'savings'))body.workbook.savings=workbook.savings;
   if(body?.action==='save'&&body.workbook&&typeof body.workbook==='object'&&!Array.isArray(body.workbook)&&!Object.hasOwn(body.workbook,'financeGoals'))body.workbook.financeGoals=workbook.financeGoals;
+  if(body?.action==='save'&&body.workbook&&typeof body.workbook==='object'&&!Array.isArray(body.workbook)){
+   if(!Object.hasOwn(body.workbook,'removedMovements'))body.workbook.removedMovements=workbook.removedMovements;
+   body.workbook.activity=workbook.activity;
+  }
   if(body?.action!=='save'||!validWorkbook(body.workbook))return reply({error:'Revisa los datos: cantidades, montos, contacto y fechas. No puede haber dos reservas confirmadas el mismo día.'},400);
   if(body.revision!==revision)return reply({error:'Otra sesión guardó cambios. Descarga tu borrador si lo necesitas y recarga antes de continuar.'},409);
+  if(!validMovementChanges(workbook,body.workbook))return reply({error:'Los pagos confirmados y movimientos vinculados no se eliminan. Usa la papelera para retirar o recuperar pendientes.'},409);
+  prepareConfirmed(body.workbook);recordActivity(workbook,body.workbook);
+  if(!validWorkbook(body.workbook))return reply({error:'No se pudo validar la preparación del pedido.'},400);
   if(JSON.stringify(workbook)===JSON.stringify(body.workbook))return reply({workbook,revision});
   const result=await store.setJSON(KEY,body.workbook,revision===null?{onlyIfNew:true}:{onlyIfMatch:revision});
   if(!result.modified)return reply({error:'Otra sesión guardó cambios. Recarga antes de continuar.'},409);

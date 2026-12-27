@@ -1,9 +1,9 @@
 
 import { getStore } from '@netlify/blobs';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 const LEGACY_DEFAULTS={"version":1,"commercial":{"menuPrices":{"fries":{"base":95000,"first":1500,"second":850},"nuggets":{"base":115000,"first":2000,"second":1350},"rings":{"base":97500,"first":1540,"second":875},"both":{"base":120000,"first":2100,"second":1450}},"production":{"fryers":3,"friesPerHour":20,"nuggetsPerHour":45,"ringsPerHour":40,"bufferPercent":15},"weekdayDiscount":0.1,"premiumPrices":{"BBQ":1000,"Salsa tártara":1500,"Salsa Big Mac":2000},"premiumThreshold":100,"shipping":{"preferred":5000,"standard":7500}},"inventory":[{"id":"gas","name":"Gas","unit":"kg","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"oil","name":"Aceite","unit":"L","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"fries","name":"Papas fritas","unit":"kg","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"nuggets","name":"Nuggets","unit":"kg","basis":"nuggets","rate":null,"stock":null,"min":null,"cost":null},{"id":"rings","name":"Aros de cebolla","unit":"kg","basis":"rings","rate":0.06,"stock":null,"min":null,"cost":null},{"id":"cones","name":"Conos","unit":"un.","basis":"cones","rate":1,"stock":null,"min":null,"cost":null},{"id":"paper","name":"Papel antigrasa","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"ketchup","name":"Ketchup","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mayo","name":"Mayonesa","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"mustard","name":"Mostaza","unit":"L","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"saucecontainers","name":"Envases salsas","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"napkins","name":"Servilletas","unit":"un.","basis":"guests","rate":null,"stock":null,"min":null,"cost":null},{"id":"stickers","name":"Stickers","unit":"un.","basis":"cones","rate":null,"stock":null,"min":null,"cost":null},{"id":"shirts","name":"Poleras","unit":"un.","basis":"event","rate":0,"stock":null,"min":null,"cost":null},{"id":"gloves","name":"Guantes","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null},{"id":"kraft","name":"Envases kraft","unit":"un.","basis":"event","rate":null,"stock":null,"min":null,"cost":null}],"reservations":[]};
 const V2_DEFAULTS={...structuredClone(LEGACY_DEFAULTS),version:2,inventory:LEGACY_DEFAULTS.inventory.map(i=>({...i,unit:i.id==='gas'?'L':i.unit})),legacyGas:null,preparation:[],performance:[],movements:[]};
-export const DEFAULTS={...structuredClone(V2_DEFAULTS),version:3,stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[],financeGoals:{savings:null,expense:null}};
+export const DEFAULTS={...structuredClone(V2_DEFAULTS),version:3,stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[],financeGoals:{savings:null,expense:null},removedMovements:[],activity:[]};
 DEFAULTS.commercial.premiumPrices['Salsa cheddar']=3500;
 DEFAULTS.commercial.premiumThreshold=80;
 const premiumKeys=Object.keys(DEFAULTS.commercial.premiumPrices);
@@ -63,8 +63,8 @@ function validV2(w){
 }
 export function migrateWorkbook(w){
  let next;
- if(w?.version===3)next={...w,purchases:w.purchases??[],archivedMovements:w.archivedMovements??[],savings:w.savings??[],financeGoals:w.financeGoals??{savings:null,expense:null}};
- else {const v=migrateV2(w);next={...v,version:3,reservations:v.reservations.map(r=>({...r,email:'',quoteId:null,receivedAt:null,marketing:false,verified:false})),stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[],financeGoals:{savings:null,expense:null}};}
+ if(w?.version===3)next={...w,purchases:w.purchases??[],archivedMovements:w.archivedMovements??[],savings:w.savings??[],financeGoals:w.financeGoals??{savings:null,expense:null},removedMovements:w.removedMovements??[],activity:w.activity??[]};
+ else {const v=migrateV2(w);next={...v,version:3,reservations:v.reservations.map(r=>({...r,email:'',quoteId:null,receivedAt:null,marketing:false,verified:false})),stockHistory:[],lots:[],suppliers:[],tasks:[],employees:[],assignments:[],rejectedQuotes:[],purchases:[],archivedMovements:[],savings:[],financeGoals:{savings:null,expense:null},removedMovements:[],activity:[]};}
  if(!Object.hasOwn(next.commercial.premiumPrices,'Salsa cheddar')){
   next.commercial={...next.commercial,weekdayDiscount:0.1,premiumThreshold:80,premiumPrices:{...next.commercial.premiumPrices,'Salsa cheddar':3500}};
  }
@@ -73,6 +73,7 @@ export function migrateWorkbook(w){
 }
 export function validWorkbook(w){
  if(!exact(w,Object.keys(DEFAULTS))||w.version!==3||!Array.isArray(w.reservations)||!exact(w.commercial?.premiumPrices,premiumKeys))return false;
+ if(!Array.isArray(w.removedMovements)||w.removedMovements.length>20000||!Array.isArray(w.activity)||w.activity.length>200||!w.activity.every(x=>exact(x,['at','summary'])&&str(x.at,40)&&Number.isFinite(Date.parse(x.at))&&str(x.summary,500)))return false;
  if(!exact(w.financeGoals,['savings','expense'])||!Object.values(w.financeGoals).every(v=>nullable(v,1,1000000000,true)))return false;
  const extras=['stockHistory','lots','suppliers','tasks','employees','assignments','rejectedQuotes','purchases','archivedMovements','savings'];
  if(!extras.every(k=>Array.isArray(w[k])&&w[k].length<=20000))return false;
@@ -83,7 +84,8 @@ export function validWorkbook(w){
  if(w.reservations.some(r=>(!r.name.trim()||!r.start)&&!(r.quoteId&&emailOK(r.email)&&r.verified)))return false;
  legacy.reservations=w.reservations.map(({email,quoteId,receivedAt,marketing,verified,...r})=>({...r,name:!r.name.trim()&&quoteId?email.slice(0,150):r.name,start:!r.start&&quoteId?'00:00':r.start,phone:!r.phone&&emailOK(email)?'00000000':r.phone}));
  if(w.archivedMovements.some(m=>!m||m.state!=='pending'||m.eventId!==null||m.type!=='expense'||m.employee||w.purchases.some(p=>p.movementId===m.id)))return false;
- legacy.movements=[...w.movements,...w.archivedMovements];
+ if(!w.removedMovements.every(x=>exact(x,['movement','removedAt'])&&str(x.removedAt,40)&&Number.isFinite(Date.parse(x.removedAt))&&x.movement?.state==='pending'&&!/^(PAY-|WEBPAY-)/.test(x.movement.id)&&!w.purchases.some(p=>p.movementId===x.movement.id)))return false;
+ legacy.movements=[...w.movements,...w.archivedMovements,...w.removedMovements.map(x=>x.movement)];
  if(!validV2(legacy))return false;
  const items=new Set(w.inventory.map(i=>i.id)),events=new Set(w.reservations.map(r=>r.id));
  if(!w.inventory.every(i=>!i.supplierId||w.suppliers.some(s=>s.id===i.supplierId)))return false;
@@ -116,3 +118,33 @@ export async function readWorkbook(req){
 }
 export function reservedDates(w){return w.reservations.filter(r=>['confirmed','prepared','completed'].includes(r.status)).map(r=>r.date)}
 
+
+// Prepare newly confirmed manual/WhatsApp reservations exactly once; keep existing adjustments.
+export function prepareConfirmed(w){
+ for(const r of w.reservations.filter(r=>r.verified&&['confirmed','prepared'].includes(r.status))){
+  if(!w.tasks.some(t=>t.eventId===r.id)){
+   for(const label of taskLabels)w.tasks.push({id:randomUUID(),eventId:r.id,label,done:false});
+  }
+  for(const i of w.inventory.filter(i=>!i.archived)){
+   if(!w.preparation.some(p=>p.eventId===r.id&&p.itemId===i.id))w.preparation.push({eventId:r.id,itemId:i.id,amount:null,prepared:false});
+  }
+ }
+}
+export function validMovementChanges(previous,next){
+ const oldRemoved=new Map(previous.removedMovements.map(x=>[x.movement.id,x])),nextRemoved=new Map(next.removedMovements.map(x=>[x.movement.id,x]));
+ const oldActive=new Map(previous.movements.map(m=>[m.id,m])),nextActive=new Map(next.movements.map(m=>[m.id,m]));
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ for(const [id,x] of nextRemoved){
+  if(oldRemoved.has(id)){if(!same(x,oldRemoved.get(id)))return false;}
+  else if(!same(x.movement,oldActive.get(id))||x.movement.state!=='pending'||previous.purchases.some(p=>p.movementId===id)||/^(PAY-|WEBPAY-)/.test(id))return false;
+ }
+ for(const [id,x] of oldRemoved)if(!nextRemoved.has(id)&&!same(nextActive.get(id),x.movement))return false;
+ for(const [id,m] of oldActive)if(!nextActive.has(id)&&!nextRemoved.has(id))return false;
+ return true;
+}
+export function recordActivity(previous,next){
+ const labels={reservations:'Pedidos',movements:'Movimientos',removedMovements:'Papelera',inventory:'Inventario',stockHistory:'Stock',tasks:'Checklist',preparation:'Preparación',performance:'Consumo',assignments:'Personal',employees:'Empleados',commercial:'Configuración',suppliers:'Proveedores',lots:'Lotes',purchases:'Compras',savings:'Ahorros',financeGoals:'Metas',rejectedQuotes:'Cotizaciones'};
+ const changed=Object.keys(labels).filter(k=>JSON.stringify(previous[k])!==JSON.stringify(next[k]));
+ next.activity=previous.activity.slice(-199);
+ if(changed.length)next.activity.push({at:new Date().toISOString(),summary:changed.map(k=>labels[k]).join(' · ')});
+}
