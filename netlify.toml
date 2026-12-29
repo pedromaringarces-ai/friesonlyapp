@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist/admin && cp index.html cotizador.html availability.js attribution.js dist/ && cp -R assets dist/ && cp admin/index.html admin/inventory.webp admin/logo.jpg dist/admin/"
+  command = "mkdir -p dist/admin && cp index.html cotizador.html availability.js attribution.js dist/ && cp -R assets ig dist/ && cp admin/index.html admin/inventory.webp admin/logo.jpg dist/admin/"
   publish = "dist"
   functions = "netlify/functions"
 [build.environment]
@@ -10,10 +10,3 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
-
-
-[[redirects]]
-  from = "/ig"
-  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=bio"
-  status = 302
-  force = true
