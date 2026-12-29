@@ -32,6 +32,7 @@ export default async function handler(req){
    if(old.promoVersion!==2||!same(requestFields(old),requestFields(q)))return reply({error:'La cotización cambió. Vuelve a calcular.'},409);
    return reply(publicQuote(old));
   }
+  if(uuidOK(b.attributionSession)){q.source='instagram';q.attributionSession=b.attributionSession;}
   const cal=await store.get('calendar-v1',{type:'json'});
   if([...(cal?.blockedDates||[]),...reservedDates(workbook)].includes(q.date))return reply({error:'La fecha ya no está disponible.'},409);
   if(b.total!==q.total)return reply({error:'La tarifa cambió. Actualiza y revisa el precio.'},409);

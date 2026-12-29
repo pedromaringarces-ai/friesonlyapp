@@ -1,0 +1,45 @@
+import { authorized,reply,readWorkbook,storeFor,uuidOK,localDay,addDays } from '../lib/management.mjs';
+import { listQuotes } from '../lib/quotes.mjs';
+const prefix='marketing/instagram/v1/';
+const verified=r=>r.verified&&['confirmed','prepared','completed'].includes(r.status);
+export function summarize(keys,quotes,reservations,start,end){
+ const visits=new Set(),starts=new Set(),byDay=new Map();
+ for(let day=start;day<=end;day=addDays(day,1))byDay.set(day,{date:day,visits:0,starts:0,quotes:0});
+ // An event key contains only the date, a random anonymous session UUID, and event type.
+ const dailySeen=new Set();
+ for(const key of keys){
+  if(!key.startsWith(prefix))continue;
+  const [day,event,id,extra]=key.slice(prefix.length).split('/');
+  if(extra!==undefined||!byDay.has(day)||!uuidOK(id)||!['visit','start'].includes(event))continue;
+  (event==='visit'?visits:starts).add(id);
+  const daily=day+'/'+event+'/'+id;if(dailySeen.has(daily))continue;dailySeen.add(daily);
+  byDay.get(day)[event==='visit'?'visits':'starts']++;
+ }
+ const selected=quotes.filter(q=>q.source==='instagram'&&uuidOK(q.attributionSession)&&Number.isFinite(Date.parse(q.createdAt))&&byDay.has(localDay(new Date(q.createdAt))));
+ for(const q of selected)byDay.get(localDay(new Date(q.createdAt))).quotes++;
+ const quoteIds=new Set(selected.map(q=>q.id));
+ const orders=reservations.filter(r=>verified(r)&&quoteIds.has(r.quoteId));
+ return {visits:visits.size,starts:starts.size,quotes:selected.length,orders:orders.length,contracted:orders.reduce((n,r)=>n+r.total,0),received:orders.reduce((n,r)=>n+r.paid,0),days:[...byDay.values()]};
+}
+export default async function handler(req){
+ if(req.method!=='POST')return reply({error:'Método no permitido.'},405);
+ try{
+  const raw=await req.text();if(raw.length>1024)return reply({error:'Solicitud demasiado grande.'},413);
+  let b;try{b=JSON.parse(raw)}catch{return reply({error:'Solicitud inválida.'},400)}
+  if(b?.action==='track'){
+   if(!['visit','start'].includes(b.event)||!uuidOK(b.session))return reply({error:'Evento inválido.'},400);
+   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Origen inválido.'},403);
+   // Append-only, one key per event/session/day; never touches the administrative workbook.
+   const store=storeFor(req);await store.setJSON(prefix+localDay()+'/'+b.event+'/'+b.session,1,{onlyIfNew:true});
+   return reply({ok:true});
+  }
+  if(b?.action!=='report')return reply({error:'Acción inválida.'},400);
+  if(!authorized(req))return reply({error:'Acceso no autorizado.'},401);
+  const n=[7,30,90].includes(b.days)?b.days:30,end=localDay(),start=addDays(end,1-n);
+  const {store,workbook}=await readWorkbook(req),keys=[];
+  for await(const page of store.list({prefix,paginate:true}))for(const item of page.blobs)keys.push(item.key);
+  const quotes=await listQuotes(store);
+  return reply({start,end,...summarize(keys,quotes,workbook.reservations,start,end),updatedAt:new Date().toISOString()});
+ }catch(e){console.error('Marketing operation failed',e?.name);return reply({error:'No se pudieron consultar o registrar las estadísticas.'},503)}
+}
+export const config={rateLimit:{action:'rate_limit',aggregateBy:'ip',windowSize:60,windowLimit:30}};
