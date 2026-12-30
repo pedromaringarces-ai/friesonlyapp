@@ -127,6 +127,15 @@ header .header-brand img{background:#fffaf0;padding:5px 9px;border-radius:7px;bo
 
 </style><style>
 .sf-ig-link{background:#faf5e9!important;border-color:#ddc9a7!important}.sf-ig-link strong,.sf-ig-url{display:block;color:#543a24;overflow-wrap:anywhere}.sf-ig-link p{margin:6px 0 0}.sf-ig-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.sf-ig-card{display:flex;flex-direction:column;gap:7px}.sf-ig-card strong,.sf-ig-income strong{font-size:clamp(24px,3vw,36px);color:#513823;line-height:1.15;font-variant-numeric:tabular-nums}.sf-ig-income{background:#f5eee0!important;display:flex;flex-direction:column;gap:9px}.sf-ig-bar{margin:12px 0}.sf-ig-bar>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px}.sf-ig-track{height:8px;border-radius:6px;background:#eadfcb;overflow:hidden;margin-top:5px}.sf-ig-track>div{height:100%;background:#b58c43;border-radius:6px}.sf-ig-chart{display:flex;align-items:end;min-height:115px;gap:6px;overflow-x:auto;padding:10px 0}.sf-ig-day{flex:1;min-width:25px;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;font-size:11px;color:#6d5133}.sf-ig-day i{background:#bc9556;width:65%;max-width:24px;border-radius:3px}.sf-ig-day small{font-size:9px;white-space:nowrap}.sf-ig-chart::-webkit-scrollbar{height:4px}@media(max-width:620px){.sf-ig-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-ig-card{padding:12px}.sf-ig-url{font-size:13px}}
+</style><style>
+#mg-view .sf-web-visits{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;align-items:center;gap:18px;padding:18px 20px;background:#fffaf0;border:1px solid #d3bc92;border-radius:12px;color:#302117;margin:0;box-shadow:0 2px 9px #38240c0a}
+.sf-web-visits .sf-web-main{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center}
+.sf-web-visits .sf-web-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#f3e4cb;color:#86591c}
+.sf-web-visits .sf-web-metric{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sf-web-visits .sf-web-metric strong{font-size:clamp(24px,3vw,34px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.045em;overflow-wrap:anywhere}
+.sf-web-visits .sf-web-metric span{font-size:12px;font-weight:650;color:#684d32}
+.sf-web-visits .sf-web-note{grid-column:1/-1;margin:0;font-size:11px;color:#785e46}
+@media(max-width:760px){#mg-view .sf-web-visits{grid-template-columns:1fr 1fr;gap:14px;padding:15px}.sf-web-visits .sf-web-main{grid-column:1/-1}.sf-web-visits .sf-web-link{grid-column:1/-1;justify-self:start}.sf-web-visits .sf-web-note{grid-column:1/-1}}
 </style></head><body><header><div class="header-brand"><div><strong>Santo Frito</strong><p>Administración privada del negocio</p></div><img src="./logo.jpg" alt="Santo Frito"></div></header><main><section class="panel" id="login"><h1>Acceso de administración</h1><p>Ingresa tu clave privada. No se almacena en el navegador.</p><form id="login-form"><label for="password">Clave de acceso</label><input id="password" type="password" autocomplete="current-password" required maxlength="160"><button class="primary" id="login-button">Ingresar</button></form><p id="login-status" role="status"></p></section>
 <section class="panel" id="management" hidden>
 <div class="toolbar"><div><h1>Santo Frito · Administración</h1><p>Control diario del negocio</p></div><div class="toolbar"><button id="mg-save" class="primary" disabled>Guardar gestión</button><button id="logout">Cerrar sesión</button></div></div>
@@ -767,4 +776,34 @@ async function sfIgLoad(){
 }
 window.setInterval(()=>{if(mgTab==='marketing'&&!document.hidden&&!sfIgBusy&&secret)sfIgLoad()},120000);
 
+
+// Website traffic is a separate read-only aggregate, available to admins only.
+const sfWebHomeBase=sf13Home;
+let sfWebCache=null;
+sf13Home=function(root){
+ sfWebHomeBase(root);
+ const hero=root.querySelector('.sf-v13-hero');
+ if(!hero)return;
+ hero.insertAdjacentHTML('afterend','<section class="sf-web-visits" id="sf-web-counter" aria-label="Visitas a la web" aria-live="polite"><div class="sf-web-main"><span class="sf-web-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="sf-web-metric"><span>Visitas a la web · total</span><strong data-web-total>—</strong></div></div><div class="sf-web-metric"><span>Últimos 30 días</span><strong data-web-recent>—</strong></div><div class="sf-web-metric"><span>Desde Instagram · total</span><strong data-web-instagram>—</strong></div><button type="button" class="sf-web-link" data-sf="sf15-marketing">Ver marketing</button><p class="sf-web-note" data-web-note>Cargando visitas…</p></section>');
+ sfWebLoad();
+};
+async function sfWebLoad(){
+ const target=$('sf-web-counter'),sid=session;
+ if(!target||!secret)return;
+ const render=d=>{
+  if(session!==sid||mgTab!=='home'||$('sf-web-counter')!==target)return;
+  const fmt=new Intl.NumberFormat('es-CL');
+  for(const key of ['total','recent','instagram'])target.querySelector('[data-web-'+key+']').textContent=fmt.format(d[key]);
+  target.querySelector('[data-web-note]').textContent='Sesiones anónimas desde la activación del contador · no cuenta cada recarga.';
+ };
+ if(sfWebCache?.sid===sid&&Date.now()-sfWebCache.at<60000){render(sfWebCache.data);return}
+ try{
+  const resp=await fetch('/.netlify/functions/marketing',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+secret},body:JSON.stringify({action:'webReport'})});
+  const d=await resp.json();
+  if(!resp.ok||!['total','recent','instagram'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0))throw new Error('No disponible');
+  if(session===sid){sfWebCache={sid,at:Date.now(),data:d};render(d)}
+ }catch{
+  if(session===sid&&mgTab==='home'&&$('sf-web-counter')===target)target.querySelector('[data-web-note]').textContent='No se pudieron cargar las visitas. Se volverá a intentar al actualizar.';
+ }
+}
 </script></body></html>

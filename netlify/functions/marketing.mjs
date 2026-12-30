@@ -1,6 +1,6 @@
-import { authorized,reply,readWorkbook,storeFor,uuidOK,localDay,addDays } from '../lib/management.mjs';
+import { authorized,reply,readWorkbook,storeFor,uuidOK,localDay,addDays,dateOK } from '../lib/management.mjs';
 import { listQuotes } from '../lib/quotes.mjs';
-const prefix='marketing/instagram/v1/';
+const prefix='marketing/instagram/v1/',webPrefix='marketing/web/v1/';
 const verified=r=>r.verified&&['confirmed','prepared','completed'].includes(r.status);
 export function summarize(keys,quotes,reservations,start,end){
  const visits=new Set(),starts=new Set(),byDay=new Map();
@@ -21,11 +21,39 @@ export function summarize(keys,quotes,reservations,start,end){
  const orders=reservations.filter(r=>verified(r)&&quoteIds.has(r.quoteId));
  return {visits:visits.size,starts:starts.size,quotes:selected.length,orders:orders.length,contracted:orders.reduce((n,r)=>n+r.total,0),received:orders.reduce((n,r)=>n+r.paid,0),days:[...byDay.values()]};
 }
+export function summarizeWeb(keys,start,end){
+ // Deduplicate even if a request was retried across midnight. Use first touch.
+ const seen=new Map();
+ for(const key of keys){
+  if(!key.startsWith(webPrefix))continue;
+  const [day,source,id,extra]=key.slice(webPrefix.length).split('/');
+  if(extra!==undefined||!dateOK(day)||day>end||!uuidOK(id)||!['instagram','other'].includes(source))continue;
+  if(!seen.has(id)||day<seen.get(id).day)seen.set(id,{day,source});
+ }
+ let recent=0,instagram=0;
+ for(const {day,source} of seen.values()){
+  if(day>=start)recent++;
+  if(source==='instagram')instagram++;
+ }
+ return {total:seen.size,recent,instagram};
+}
 export default async function handler(req){
  if(req.method!=='POST')return reply({error:'Método no permitido.'},405);
  try{
   const raw=await req.text();if(raw.length>1024)return reply({error:'Solicitud demasiado grande.'},413);
   let b;try{b=JSON.parse(raw)}catch{return reply({error:'Solicitud inválida.'},400)}
+  if(b?.action==='webVisit'){
+   if(!uuidOK(b.session)||!['instagram','other'].includes(b.source))return reply({error:'Visita inválida.'},400);
+   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Origen inválido.'},403);
+   await storeFor(req).setJSON(webPrefix+localDay()+'/'+b.source+'/'+b.session,1,{onlyIfNew:true});
+   return reply({ok:true});
+  }
+  if(b?.action==='webReport'){
+   if(!authorized(req))return reply({error:'Acceso no autorizado.'},401);
+   const end=localDay(),start=addDays(end,-29),keys=[];
+   for await(const page of storeFor(req).list({prefix:webPrefix,paginate:true}))for(const item of page.blobs)keys.push(item.key);
+   return reply({start,end,...summarizeWeb(keys,start,end),updatedAt:new Date().toISOString()});
+  }
   if(b?.action==='track'){
    if(!['visit','start'].includes(b.event)||!uuidOK(b.session))return reply({error:'Evento inválido.'},400);
    const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Origen inválido.'},403);

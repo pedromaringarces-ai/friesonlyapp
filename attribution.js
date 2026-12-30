@@ -1,4 +1,4 @@
-/* Santo Frito: first-party Instagram attribution. No personal identifiers or third-party trackers. */
+/* Santo Frito: anonymous first-party website visits and Instagram attribution. */
 (()=>{
  const key='sf-ig-session-v1',ttl=24*60*60*1000;
  let state=null,storage=null,sending=new Set();
@@ -22,4 +22,19 @@
  }
  window.sfMarketing={start(){send('visit');send('start')},quote(){const s=read();if(s){send('visit');send('start');return {attributionSession:s.id}}return {}}};
  send('visit');
+ // Keep the same anonymous visit while navigating the site or reloading the
+ // quote iframe. A tab session expires after 24 hours.
+ const webKey='sf-web-session-v1';
+ let web=null;
+ try{web=JSON.parse(storage?.getItem(webKey)||'null')}catch{}
+ if(!valid(web)&&window.crypto?.randomUUID){
+  web={id:crypto.randomUUID(),at:Date.now(),source:isInstagram||read()?'instagram':'other',sent:false};
+  try{storage?.setItem(webKey,JSON.stringify(web))}catch{}
+ }
+ if(valid(web)&&!web.sent){
+  const active=web;
+  fetch('/.netlify/functions/marketing',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({action:'webVisit',session:active.id,source:active.source})})
+   .then(r=>{if(r.ok){try{const latest=JSON.parse(storage?.getItem(webKey)||'null');if(latest?.id===active.id)storage?.setItem(webKey,JSON.stringify({...latest,sent:true}))}catch{}}})
+   .catch(()=>{});
+ }
 })();
