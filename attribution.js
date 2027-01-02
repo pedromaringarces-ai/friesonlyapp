@@ -31,6 +31,16 @@
   web={id:crypto.randomUUID(),at:Date.now(),source:isInstagram||read()?'instagram':'other',sent:false};
   try{storage?.setItem(webKey,JSON.stringify(web))}catch{}
  }
+ const stagePending=new Set();
+ window.sfMarketing.stage=function(stage){
+  if(!Number.isInteger(stage)||stage<1||stage>5||!valid(web))return;
+  try{const latest=JSON.parse(storage?.getItem(webKey)||'null');if(valid(latest)&&latest.id===web.id)web=latest}catch{}
+  if(web.stages?.includes(stage)||stagePending.has(stage))return;
+  stagePending.add(stage);const id=web.id,source=web.source;
+  fetch('/.netlify/functions/marketing',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({action:'stage',session:id,source,stage})})
+   .then(r=>{if(r.ok){try{const latest=JSON.parse(storage?.getItem(webKey)||'null');if(latest?.id===id)storage?.setItem(webKey,JSON.stringify({...latest,stages:[...new Set([...(latest.stages||[]),stage])]}))}catch{}}})
+   .catch(()=>{}).finally(()=>stagePending.delete(stage));
+ };
  if(valid(web)&&!web.sent){
   const active=web;
   fetch('/.netlify/functions/marketing',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({action:'webVisit',session:active.id,source:active.source})})

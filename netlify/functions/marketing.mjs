@@ -1,6 +1,6 @@
 import { authorized,reply,readWorkbook,storeFor,uuidOK,localDay,addDays,dateOK } from '../lib/management.mjs';
 import { listQuotes } from '../lib/quotes.mjs';
-const prefix='marketing/instagram/v1/',webPrefix='marketing/web/v1/';
+const prefix='marketing/instagram/v1/',webPrefix='marketing/web/v1/',stagePrefix='marketing/stages/v1/';
 const verified=r=>r.verified&&['confirmed','prepared','completed'].includes(r.status);
 export function summarize(keys,quotes,reservations,start,end){
  const visits=new Set(),starts=new Set(),byDay=new Map();
@@ -42,6 +42,12 @@ export default async function handler(req){
  try{
   const raw=await req.text();if(raw.length>1024)return reply({error:'Solicitud demasiado grande.'},413);
   let b;try{b=JSON.parse(raw)}catch{return reply({error:'Solicitud inválida.'},400)}
+  if(b?.action==='stage'){
+   if(!uuidOK(b.session)||!['instagram','other'].includes(b.source)||!Number.isInteger(b.stage)||b.stage<1||b.stage>5)return reply({error:'Etapa inválida.'},400);
+   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Origen inválido.'},403);
+   await storeFor(req).setJSON(stagePrefix+localDay()+'/'+b.source+'/'+b.stage+'/'+b.session,1,{onlyIfNew:true});
+   return reply({ok:true});
+  }
   if(b?.action==='webVisit'){
    if(!uuidOK(b.session)||!['instagram','other'].includes(b.source))return reply({error:'Visita inválida.'},400);
    const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Origen inválido.'},403);
@@ -67,7 +73,13 @@ export default async function handler(req){
   const {store,workbook}=await readWorkbook(req),keys=[];
   for await(const page of store.list({prefix,paginate:true}))for(const item of page.blobs)keys.push(item.key);
   const quotes=await listQuotes(store);
-  return reply({start,end,...summarize(keys,quotes,workbook.reservations,start,end),updatedAt:new Date().toISOString()});
+  const stages=Array.from({length:5},()=>new Set()),instagramStages=Array.from({length:5},()=>new Set());
+  for await(const page of store.list({prefix:stagePrefix,paginate:true}))for(const item of page.blobs){
+   const [day,source,step,id,extra]=item.key.slice(stagePrefix.length).split('/'),i=Number(step)-1;
+   if(extra!==undefined||!dateOK(day)||day<start||day>end||!uuidOK(id)||!Number.isInteger(i)||i<0||i>4||!['instagram','other'].includes(source))continue;
+   stages[i].add(id);if(source==='instagram')instagramStages[i].add(id);
+  }
+  return reply({start,end,...summarize(keys,quotes,workbook.reservations,start,end),funnel:stages.map((x,i)=>({stage:i+1,all:x.size,instagram:instagramStages[i].size})),updatedAt:new Date().toISOString()});
  }catch(e){console.error('Marketing operation failed',e?.name);return reply({error:'No se pudieron consultar o registrar las estadísticas.'},503)}
 }
 export const config={rateLimit:{action:'rate_limit',aggregateBy:'ip',windowSize:60,windowLimit:30}};

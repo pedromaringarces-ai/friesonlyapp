@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist/admin && cp index.html cotizador.html availability.js attribution.js dist/ && cp -R assets ig dist/ && cp admin/index.html admin/inventory.webp admin/logo.jpg dist/admin/"
+  command = "mkdir -p dist/admin && cp index.html cotizador.html seguimiento.html availability.js attribution.js dist/ && cp -R assets ig dist/ && cp admin/index.html admin/inventory.webp admin/logo.jpg dist/admin/"
   publish = "dist"
   functions = "netlify/functions"
 [build.environment]
