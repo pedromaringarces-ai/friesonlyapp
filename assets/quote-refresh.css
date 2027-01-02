@@ -1,0 +1,95 @@
+/* Santo Frito: accessible, warm, compact quotation UI. */
+:root{--sf-paper:#f3e9da;--sf-ivory:#fff9ef;--sf-ink:#302016;--sf-muted:#695140;--sf-line:#cbb393;--sf-selected:#ecd2a6;--sf-gold:#dba54b;--sf-outline:#865217}
+html{overflow-anchor:none;color-scheme:light}
+body{color:var(--sf-ink)!important;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body:not(.sf-embedded){background:var(--sf-paper)!important}
+main.wrap{padding:12px 0 24px!important}
+body:not(.sf-embedded) main.wrap{padding:12px 12px 120px!important}
+#quote-intro{margin-bottom:12px;padding:0 4px}
+#quote-intro h2{color:var(--sf-ink);font-size:clamp(26px,5vw,34px)}
+#quote-intro p{color:var(--sf-muted);font-size:15px}
+#quote-layout .panel,#express-stage>section[aria-labelledby="t1"],#express-stage>section[aria-labelledby="t4"],#event-stage .panel.sauce-always,#event-stage #sf-event-panel,#event-stage .sf-cut-panel,#quote-layout.express-layout #summary{background:var(--sf-ivory)!important;color:var(--sf-ink)!important;border:1px solid var(--sf-line)!important;box-shadow:0 3px 12px #38210f0a}
+#quote-layout .panel h2,#sauce-details h3,#sf-event-panel #express-event-title,#sf-event-panel .express-event-fields h3,#sf-event-panel .field label{color:var(--sf-ink)!important}
+#quote-layout .panel .fine,#sauce-details .group-note,#sauce-details #premium-note,#sf-event-panel .fine,#sf-event-panel #cal-status,#sf-event-panel #date-note{color:var(--sf-muted)!important;font-size:14px;line-height:1.5}
+#sf-event-panel #date-note.date-blocked{color:#842e25!important}
+#quote-layout .panel h2{font-size:clamp(22px,5vw,27px)}
+#express-stage>section[aria-labelledby="t1"] h2:after{display:none}
+#quote-layout .panel :is(button,input,select,label,textarea),#quote-layout .action,.sf-steps button{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#foods .menu-card,#sauce-details .choice,#sauce-details .premium-choice,.sf-cuts label.sf-cut-choice{background:#fffdf7!important;color:var(--sf-ink)!important;border:1px solid var(--sf-line)!important;box-shadow:none}
+#foods .menu-card:has(input:checked),#sauce-details .choice.is-selected,#sauce-details .premium-choice.is-selected,.sf-cuts label.sf-cut-choice:has(input:checked){background:var(--sf-selected)!important;border-color:var(--sf-outline)!important;box-shadow:inset 0 0 0 1px var(--sf-outline)}
+#foods .menu-name,#sauce-details .choice strong,#sauce-details .premium-main strong,.sf-cut-label{font:650 17px/1.3 system-ui,sans-serif!important;color:var(--sf-ink)!important}
+#sauce-details .premium-main small{color:var(--sf-muted);font-size:13px}
+#foods .menu-card,.sf-cuts label.sf-cut-choice{grid-template-columns:132px minmax(0,1fr) 29px;gap:14px;min-height:116px;padding:8px 13px 8px 8px}
+#foods .menu-visual,.sf-cut-photo{height:100px;width:100%;object-fit:cover;border-radius:8px}
+#foods .menu-indicator,.sf-cut-indicator{border-color:#8b6943}
+#foods .menu-card:has(input:checked) .menu-indicator,.sf-cut-choice:has(input:checked) .sf-cut-indicator{background:#744c2b;border-color:#744c2b;color:#fff}
+.sf-cut-choice:has(input:checked) .sf-cut-indicator::after{color:#fff}
+#sauce-details .sauce-thumb{width:64px;height:64px;border-radius:10px!important;object-fit:cover;background:#493225;flex-shrink:0}
+#sauce-details .choice,#sauce-details .premium-choice{min-height:80px;padding:8px 10px}
+#sauce-details .choice input{width:23px;height:23px;accent-color:#744c2b}
+#sauce-details .premium-controls button,.counter button,#express-stage #quick button,#pricing-retry,.senior-help-toggle,#event-stage .calendar-retry{background:#f2e3cc!important;color:var(--sf-ink)!important;border:1px solid #a98a64!important;font-weight:650}
+#sauce-details .premium-controls button{width:44px;height:44px}
+#sauce-details .premium-quantity{color:var(--sf-ink);font-weight:650}
+#express-stage #quick button.active{background:var(--sf-selected)!important;border:2px solid var(--sf-outline)!important}
+#free-special-wrap label{color:#5d3d20!important}
+#quote-layout .field :is(input,select),#free-special-sauce{background:#fffdf7!important;color:var(--sf-ink)!important;border:1px solid #a68b6b!important;min-height:48px;border-radius:10px;font-size:16px!important}
+#quote-layout .field :is(input,select)::placeholder{color:#77614e}
+#quote-layout .field :is(input,select):focus,#quote-layout :is(button,a,input,select):focus-visible,.sf-steps button:focus-visible{outline:3px solid #8a541a!important;outline-offset:2px}
+.sf-steps{background:#fff9ef;border:1px solid var(--sf-line);padding:12px 8px;gap:3px}
+.sf-steps button{font:650 12px/1.25 system-ui,sans-serif;color:#745b46;opacity:1!important;gap:7px;min-height:68px}
+.sf-steps button span{width:34px;height:34px;background:#e9ddcd;color:#624a34;border:1px solid #b49c80;font-size:15px}
+.sf-steps button[aria-current="step"]{color:#51301a;font-weight:800}
+.sf-steps button[aria-current="step"] span{background:#71482b;color:#fff;border-color:#71482b}
+.sf-steps button.done{color:#314f37}
+.sf-steps button.done span{background:#46684e;color:white;border-color:#46684e}
+.draft-tools{max-width:590px;margin:0 auto 4px;justify-content:space-between;min-height:34px}
+#draft-status{font-size:12px;color:#63503b}
+.draft-tools #clear-draft{font-size:13px;min-height:36px;text-decoration:underline}
+.stage1-result{padding:16px!important}.stage1-benefits{margin:12px 0 0;background:#f3e6d0;border-color:#d6bd94}
+#stage1-total{font:750 clamp(28px,6vw,36px)/1.15 system-ui,sans-serif}
+#sf-event-panel .availability-calendar{background:#f8efdf;border-color:#bea688;padding:12px}
+#sf-event-panel .cal-nav strong,#sf-event-panel .cal-week,#sf-event-panel .cal-legend span{color:var(--sf-ink)}
+#sf-event-panel .cal-nav button{background:#fff9ef;color:var(--sf-ink);border:1px solid #a98a64;min-width:44px;min-height:44px}
+#sf-event-panel .cal-day{background:#fffdf7;color:#302016;border:1px solid #b8a184;min-height:40px;font-weight:650}
+#sf-event-panel .cal-day.discount-day{background:#e0efdc;color:#24452b;border-color:#719475}
+#sf-event-panel .cal-day:disabled{background:#e3ddd3;color:#776f66;border-color:#cec6bb;opacity:1}
+#sf-event-panel .cal-day.blocked-day{background:#f0d8d2;color:#7a2925;border-color:#bc8178;text-decoration:line-through}
+#sf-event-panel .cal-day.selected-day:not(:disabled){background:#71482b;color:#fff;border:2px solid #71482b;box-shadow:0 0 0 2px #d9b77d}
+#sf-event-panel .legend-pending{background:#fffdf7;border-color:#b8a184}
+#sf-event-panel .legend-discount{background:#e0efdc;border-color:#719475!important}
+#sf-event-panel .legend-blocked{background:#f0d8d2;border-color:#bc8178!important}
+#sf-event-panel .sf-transport{background:#f5e8d3;color:var(--sf-ink);border-color:#cbb393}
+#sf-event-panel #sf-map-toggle,#sf-event-panel #sf-map-link{color:#68401c}
+#commune-search{margin:0 0 8px;width:100%}
+#commune-search-status{font-size:12px;color:#695140;display:block;margin:4px 0 0}
+.receipt-section .receipt-edit{float:right;font:650 13px system-ui,sans-serif;color:#70471d;background:#f5e8d3;border:1px solid #b99c74;border-radius:7px;padding:8px 12px;margin:0 0 6px 10px;cursor:pointer}
+.receipt-section h4{font-size:13px;letter-spacing:.5px}
+#quote-layout .summary>.fine{font-size:14px}
+body.sf-has-toolbar .sf-continue-proxy{display:block!important;position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;min-height:0!important;overflow:hidden;padding:0!important;pointer-events:none}
+body.sf-has-toolbar .sf-continue-proxy[hidden]{display:none!important}
+.sf-fixed-quote[hidden]{display:none!important}
+.sf-fixed-quote{position:fixed;z-index:1000;left:50%;transform:translateX(-50%);bottom:0;display:flex;align-items:center;gap:14px;justify-content:space-between;width:min(630px,100%);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#362417;color:#fff9ef;border:1px solid #8b6a44;border-radius:15px 15px 0 0;box-shadow:0 -4px 24px #2f1c1829;font:14px/1.35 system-ui,sans-serif}
+.sf-fixed-quote .sf-fixed-label{font-size:12px;color:#efddc4}
+.sf-fixed-quote .sf-fixed-value{display:block;font-weight:800;font-size:22px;white-space:nowrap}
+.sf-fixed-quote .sf-fixed-note{font-size:11px;color:#efddc4;max-width:240px}
+.sf-fixed-quote button{padding:12px 18px;min-height:48px;background:var(--sf-gold,#dba54b);color:#271911;border:1px solid #ad7930;border-radius:10px;font:750 15px/1.25 system-ui,sans-serif;cursor:pointer;flex-shrink:0}
+.sf-fixed-quote button:disabled{opacity:.56;cursor:default}
+.sf-fixed-quote button[hidden]{display:none}
+.sf-fixed-quote button:focus-visible{outline:3px solid #fff9ef;outline-offset:3px}
+@media(max-width:460px){
+ #foods .menu-card,.sf-cuts label.sf-cut-choice{grid-template-columns:103px minmax(0,1fr) 24px;min-height:98px;gap:9px;padding:6px 9px 6px 6px}
+ #foods .menu-visual,.sf-cut-photo{height:86px}
+ #foods .menu-name,.sf-cut-label{font-size:16px!important}
+ #sauce-details .sauce-thumb{width:54px;height:54px}
+ #sauce-details .premium-controls button{width:38px;height:44px}
+ #sauce-details .premium-controls{gap:3px}
+ #sauce-details .premium-main{gap:7px}
+ #sauce-details .premium-main strong{font-size:15px!important}
+ #sf-event-panel .cal-day{min-height:38px}
+ .sf-steps button{font-size:11px}
+ .sf-fixed-quote{gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ .sf-fixed-quote .sf-fixed-value{font-size:20px}
+ .sf-fixed-quote button{padding:12px 13px;font-size:14px}
+}
+@media(max-width:350px){#sauce-details .sauce-thumb{width:43px;height:43px}#sauce-details .premium-controls button{width:32px}#sauce-details .premium-main strong{font-size:14px!important}.sf-fixed-quote .sf-fixed-note{font-size:10px}}
+@media print{.sf-fixed-quote,.receipt-edit{display:none!important}}
